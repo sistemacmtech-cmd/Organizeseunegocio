@@ -3,576 +3,799 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Organize Seu Negócio em 7 Dias — Carlamitertech</title>
+<title>Organize Seu Negócio — App Completo • Carlamitertech</title>
 <meta name="theme-color" content="#0a1930">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{--navy:#0a1930;--teal:#14e0c8;--bg:#f4f7f9;--card:#fff;--text:#12233a;--muted:#64748b}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
-header{background:var(--navy);color:#fff;padding:24px 20px;text-align:center}
-header .brand{font-size:12px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
-header h1{margin:8px 0;font-size:26px}header h1 span{color:var(--teal)}
-header p{color:#cfe8e4;max-width:640px;margin:8px auto}
-.wrap{max-width:920px;margin:0 auto;padding:16px}
-.card{background:var(--card);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 1px 4px rgba(10,25,48,.08)}
-.price{font-size:22px;font-weight:bold}.price s{color:#94a3b8;font-size:16px}.price b{color:#0a1930}
-.btn{display:inline-block;background:var(--teal);color:#06231f;font-weight:bold;border:none;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer;text-decoration:none;margin:6px 6px 0 0}
-.btn.navy{background:var(--navy);color:#fff}.btn.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}
-nav.lesson-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-nav.lesson-nav a{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-decoration:none;color:var(--text);font-weight:bold}
-nav.lesson-nav a small{display:block;color:var(--muted);font-weight:normal}
-.progress{height:18px;background:#e2e8f0;border-radius:20px;overflow:hidden}
-.progress>div{height:100%;background:var(--teal);width:0%}
-video{width:100%;max-width:420px;display:block;margin:12px auto;border-radius:12px;background:#000}
-.lesson h2{color:var(--navy)}.lesson h3{margin-top:20px}
-.lesson h4{color:var(--navy);margin:22px 0 6px}
-.fala{background:#f0fdfa;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 10px 10px 0}
-.tela{background:#eef2ff;border-radius:10px;padding:10px 14px;font-size:14px}
-.done-box{background:#f0fdfa;border:2px solid var(--teal);border-radius:10px;padding:12px;margin-top:16px;font-size:17px}
-.done-box input{width:20px;height:20px;vertical-align:middle}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
-table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0;font-size:14px}
-input,select,textarea,button{font-size:15px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%}
+:root{--navy:#0a1930;--teal:#14e0c8;--bg:#f4f7f9;--card:#fff;--text:#12233a;--muted:#64748b;--danger:#e5484d;--ok:#10b981}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+header{background:var(--navy);color:#fff;padding:18px 16px;text-align:center}
+header .brand{font-size:11px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+header h1{margin:6px 0;font-size:22px}header h1 span{color:var(--teal)}
+header p{color:#cfe8e4;font-size:13px;max-width:600px;margin:4px auto 0}
+.wrap{max-width:960px;margin:0 auto;padding:12px}
+.card{background:var(--card);border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 1px 4px rgba(10,25,48,.08)}
+.card h2{margin-top:0;color:var(--navy);font-size:19px}
+.card h3{margin-top:14px;color:var(--navy);font-size:16px}
+.nav-app{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.nav-app button{width:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:bold;cursor:pointer}
+.nav-app button.active{background:var(--teal);color:#06231f;border-color:var(--teal)}
+.modulo{display:none}.modulo.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:10px 0}
+.stat{background:var(--navy);color:#fff;border-radius:10px;padding:13px}
+.stat span{font-size:12px;color:#cfe8e4}
+.stat b{font-size:20px;color:var(--teal);display:block;margin-top:4px}
+.stat.alert b{color:#fca5a5}
+form.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+form.grid .full{grid-column:1/-1}
+@media(max-width:640px){form.grid{grid-template-columns:1fr}}
+input,select,textarea,button{font-size:15px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%;font-family:inherit}
 button{background:var(--teal);border:none;font-weight:bold;cursor:pointer;color:#06231f}
-button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;color:#fff}
-@media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
-
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{width:auto;background:#fff;border:2px solid var(--navy)}
-.tabs button.active{background:var(--navy);color:#fff}
-#estoque section{display:none}#estoque section.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px}.stat b{font-size:22px;color:var(--teal);display:block}
-.low{background:#fef2f2;border:2px solid #e5484d}
-.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#e0f2fe}
+button.navy{background:var(--navy);color:#fff}
+button.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+button.danger{background:var(--danger);color:#fff}
+button.sm{padding:6px 10px;font-size:13px;width:auto}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:10px 0;min-width:520px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #e2e8f0;font-size:14px}
+th{background:#f8fafc;color:var(--navy)}
+tr.low{background:#fef2f2}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#e0f2fe;color:#0369a1}
 .badge.low{background:#fee2e2;color:#991b1b}
-#estoque form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#estoque form .full{grid-column:1/-1}
-@media(max-width:640px){#estoque form{grid-template-columns:1fr}}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto}
-.topnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-.topnav a{background:#fff;color:#0a1930;border-radius:10px;padding:10px 16px;font-weight:bold;text-decoration:none}
+.badge.ok{background:#dcfce7;color:#166534}
+.badge.warn{background:#fef3c7;color:#92400e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{width:auto}
+.box-info{background:#f0fdfa;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 10px 10px 0;margin:10px 0;font-size:14px}
+.calc-res{background:var(--navy);color:#fff;padding:16px;border-radius:12px;margin-top:12px}
+.calc-res b{color:var(--teal);font-size:20px}
+.check-item{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #e2e8f0;font-size:15px}
+.check-item input[type=checkbox]{width:20px;height:20px;flex-shrink:0}
+.check-item.done span{text-decoration:line-through;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
 @media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
-@media print{
-  body.print-apostila *{visibility:hidden!important}
-  body.print-apostila #apostila, body.print-apostila #apostila *{visibility:visible!important}
-  body.print-apostila #apostila{position:absolute;top:0;left:0;width:100%}
-}
 </style>
 </head>
-<body id="topo">
+<body>
 <header>
-<div class="brand">Carlamitertech • Tecnologia, Sistemas e Inovação</div>
-<h1>Organize Seu Negócio <span>em 7 Dias</span></h1>
-<p>Chega de cliente no papel, agenda na cabeça e dinheiro misturado. Em 7 dias, você sai da bagunça e passa a ter clientes, agenda, financeiro, estoque, preço e rotina organizados em um só lugar.</p>
-<p style="color:#fff">Para donos de pequenos negócios: barbearia, salão, estética, clínica, delivery, lanchonete, loja, petshop, oficina e prestadores de serviço. Não precisa saber tecnologia.</p>
-<nav class="topnav no-print">
-<a href="#aulas">📚 As 7 aulas</a>
-<a href="#apostila">📄 Apostila (brinde)</a>
-<a href="#estoque">📦 Controle de estoque</a>
-</nav>
+  <div class="brand">Carlamitertech • Tecnologia, Sistemas e Inovação</div>
+  <h1>Organize Seu Negócio <span>em 7 Dias</span></h1>
+  <p>Sistema completo do curso: Estoque, Clientes, Agenda, Financeiro, Preço Certo, Rotina e Plano de 30 Dias.</p>
+  <nav class="nav-app no-print">
+    <button class="active" onclick="abrirModulo('mod-estoque',this)">📦 Estoque</button>
+    <button onclick="abrirModulo('mod-clientes',this)">👥 Clientes</button>
+    <button onclick="abrirModulo('mod-agenda',this)">📅 Agenda</button>
+    <button onclick="abrirModulo('mod-financeiro',this)">💰 Financeiro</button>
+    <button onclick="abrirModulo('mod-preco',this)">🏷️ Preço Certo</button>
+    <button onclick="abrirModulo('mod-rotina',this)">✅ Rotina & 30 Dias</button>
+  </nav>
 </header>
+
 <div class="wrap">
-<div class="card">
-<p class="price">De <s>R$ 47,00</s> por <b>R$ 27,00</b> no lançamento</p>
-<p>✅ 7 aulas em vídeo, 1 por dia &nbsp; ✅ Roteiro completo de cada aula &nbsp; ✅ Checklist e tarefa do dia &nbsp; ✅ Apostila brinde &nbsp; ✅ App de controle de estoque &nbsp; ✅ 7 dias de garantia</p>
-<p><button id="installBtn" class="btn no-print" style="display:none">📲 Instalar o app do curso</button></p>
-<p style="font-size:13px;color:#64748b">Tudo neste arquivo: as 7 aulas, a apostila e o controle de estoque. Funciona offline depois da primeira visita.</p>
-<h3>Seu progresso</h3>
-<div class="progress"><div id="bar"></div></div>
-<p id="progressText">0 de 7 aulas concluídas</p>
+
+  <!-- Barra de Instalação e Backup -->
+  <div class="card no-print" style="padding:14px 18px">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+      <div style="font-size:13px;color:var(--muted)">
+        💾 <strong>100% Offline:</strong> tudo fica salvo automaticamente no seu aparelho.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="btnInstalar" class="sm" onclick="instalarPWA()">📲 Instalar no Celular</button>
+        <button class="sm navy" onclick="baixarArquivoApp()">⬇️ Baixar App (.html)</button>
+        <button class="sm ghost" onclick="exportarBackupJSON()">📤 Backup</button>
+        <button class="sm ghost" onclick="document.getElementById('importFile').click()">📥 Restaurar</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importarBackupJSON(event)">
+      </div>
+    </div>
+    <p id="msgInstalar" style="font-size:13px;color:#475569;margin:8px 0 0"></p>
+  </div>
+
+  <!-- ================= MÓDULO 1: ESTOQUE (AULA 4) ================= -->
+  <div id="mod-estoque" class="modulo active">
+    <div class="card">
+      <h2>📦 Controle de Estoque (Aula 4 — Seu estoque sem surpresa)</h2>
+      <div class="cards">
+        <div class="stat"><span>Produtos cadastrados</span><b id="stProdutos">0</b></div>
+        <div class="stat alert"><span>Estoque baixo (comprar)</span><b id="stBaixo">0</b></div>
+        <div class="stat"><span>Total em custo</span><b id="stCusto">R$ 0,00</b></div>
+        <div class="stat"><span>Total em venda</span><b id="stVenda">R$ 0,00</b></div>
+      </div>
+      <p id="stResumo" style="font-size:14px;margin-bottom:0"></p>
+    </div>
+
+    <div class="card">
+      <input id="buscaProd" placeholder="🔍 Buscar produto por nome ou categoria..." oninput="renderEstoque()">
+      <div class="actions no-print" style="margin-bottom:10px">
+        <button class="sm navy" onclick="toggleSecaoEst('est-lista')">📋 Lista de Produtos</button>
+        <button class="sm ghost" onclick="toggleSecaoEst('est-mov')">🔄 Entradas e Saídas</button>
+        <button class="sm ghost" onclick="toggleSecaoEst('est-baixo')">⚠️ Comprar de Novo</button>
+      </div>
+
+      <div id="est-lista">
+        <h3>Cadastrar novo produto / material</h3>
+        <form class="grid" onsubmit="addProduto(event)">
+          <input id="pNome" placeholder="Nome (ex.: Shampoo 500 ml)" required>
+          <input id="pCat" placeholder="Categoria (ex.: Cabelo, Material, Loja)">
+          <input id="pQtd" type="number" min="0" step="1" placeholder="Quantidade atual" required>
+          <input id="pMin" type="number" min="0" step="1" placeholder="Ponto de compra (mínimo)" required>
+          <input id="pCusto" type="number" min="0" step="0.01" placeholder="Preço de custo (R$)" required>
+          <input id="pVenda" type="number" min="0" step="0.01" placeholder="Preço de venda (R$)" required>
+          <button type="submit" class="full">+ Adicionar ao Estoque</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Mín.</th><th>Custo</th><th>Venda</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="tbProdutos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="est-mov" style="display:none">
+        <h3>Registrar Entrada ou Saída</h3>
+        <form class="grid" onsubmit="addMovEstoque(event)">
+          <select id="mProd" required></select>
+          <select id="mTipo">
+            <option value="saida">Saída (vendeu / usou)</option>
+            <option value="entrada">Entrada (comprou / repôs)</option>
+          </select>
+          <input id="mQtd" type="number" min="1" step="1" placeholder="Quantidade" required>
+          <input id="mData" type="date" required>
+          <input id="mMotivo" placeholder="Motivo (ex.: Venda balcão, Uso atendimento, Compra)" class="full" required>
+          <button type="submit" class="full">Registrar Movimentação</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd.</th><th>Motivo</th></tr></thead>
+            <tbody id="tbMovEstoque"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="est-baixo" style="display:none">
+        <h3>⚠️ Lista de Compras — Produtos no Mínimo ou Abaixo</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Produto</th><th>Qtd. Atual</th><th>Mínimo</th><th>Sugestão Compra</th><th>Custo Unit.</th></tr></thead>
+            <tbody id="tbBaixo"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="actions no-print">
+        <button class="sm" onclick="exportCSVEstoque()">Exportar Estoque CSV</button>
+        <button class="sm navy" onclick="window.print()">Imprimir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MÓDULO 2: CLIENTES (AULA 1) ================= -->
+  <div id="mod-clientes" class="modulo">
+    <div class="card">
+      <h2>👥 Meus Clientes em um Só Lugar (Aula 1)</h2>
+      <div class="box-info">
+        Cadastre as 4 informações essenciais ensinadas na Aula 1: <strong>Nome, WhatsApp, o que comprou/fez e quando foi a última vez</strong>. Clique no botão verde para chamar direto no WhatsApp!
+      </div>
+      <div class="cards">
+        <div class="stat"><span>Total de clientes</span><b id="cliTotal">0</b></div>
+        <div class="stat"><span>Meta Aula 1</span><b>20 clientes</b></div>
+      </div>
+      <form class="grid" onsubmit="addCliente(event)">
+        <input id="cNome" placeholder="Nome completo (ex.: Ana Souza)" required>
+        <input id="cWhats" placeholder="WhatsApp com DDD (ex.: 31987651010)" required>
+        <input id="cServ" placeholder="O que comprou / serviço fez" required>
+        <input id="cData" type="date" required>
+        <button type="submit" class="full">+ Cadastrar Cliente</button>
+      </form>
+      <input id="buscaCli" placeholder="🔍 Buscar cliente por nome ou serviço..." oninput="renderClientes()" style="margin-bottom:10px">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nome</th><th>WhatsApp</th><th>Último Serviço/Compra</th><th>Data</th><th>Ações</th></tr></thead>
+          <tbody id="tbClientes"></tbody>
+        </table>
+      </div>
+      <div class="actions no-print">
+        <button class="sm" onclick="exportCSVClientes()">Exportar Clientes CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MÓDULO 3: AGENDA (AULA 2) ================= -->
+  <div id="mod-agenda" class="modulo">
+    <div class="card">
+      <h2>📅 Agenda Sem Conflito (Aula 2)</h2>
+      <div class="box-info">
+        Anote <strong>início e fim</strong> de cada atendimento para nunca marcar 2 clientes no mesmo horário, e envie a confirmação no WhatsApp um dia antes.
+      </div>
+      <form class="grid" onsubmit="addAgenda(event)">
+        <input id="aCliente" placeholder="Nome do cliente" required>
+        <input id="aWhats" placeholder="WhatsApp (opcional, para confirmar)">
+        <input id="aData" type="date" required>
+        <input id="aServ" placeholder="Serviço (ex.: Corte e barba)" required>
+        <div>
+          <label style="font-size:12px;color:var(--muted)">Horário de Início</label>
+          <input id="aInicio" type="time" required>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted)">Horário de Término</label>
+          <input id="aFim" type="time" required>
+        </div>
+        <button type="submit" class="full">+ Agendar Horário</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Horário</th><th>Cliente</th><th>Serviço</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="tbAgenda"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MÓDULO 4: FINANCEIRO (AULA 3) ================= -->
+  <div id="mod-financeiro" class="modulo">
+    <div class="card">
+      <h2>💰 Dinheiro Separado e Visível (Aula 3)</h2>
+      <div class="cards">
+        <div class="stat"><span>Entradas (Receitas)</span><b id="finEnt">R$ 0,00</b></div>
+        <div class="stat alert"><span>Saídas (Gastos)</span><b id="finSai">R$ 0,00</b></div>
+        <div class="stat"><span>Saldo / Lucro</span><b id="finSaldo">R$ 0,00</b></div>
+      </div>
+      <div class="box-info">
+        Lembre-se da Aula 3: <strong>não misture o dinheiro da empresa com o de casa</strong>. Anote tudo que entrou e saiu em 5 minutos por dia.
+      </div>
+      <form class="grid" onsubmit="addFin(event)">
+        <select id="fTipo">
+          <option value="entrada">Entrada (+ Recebeu)</option>
+          <option value="saida">Saída (− Pagou / Comprou)</option>
+        </select>
+        <input id="fValor" type="number" min="0.01" step="0.01" placeholder="Valor (R$)" required>
+        <input id="fDesc" placeholder="O que foi (ex.: Corte de cabelo, Compra material)" required>
+        <input id="fData" type="date" required>
+        <button type="submit" class="full">+ Lançar no Caixa</button>
+      </form>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Valor</th><th>Ação</th></tr></thead>
+          <tbody id="tbFin"></tbody>
+        </table>
+      </div>
+      <div class="actions no-print">
+        <button class="sm" onclick="exportCSVFin()">Exportar Caixa CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MÓDULO 5: PREÇO CERTO (AULA 5) ================= -->
+  <div id="mod-preco" class="modulo">
+    <div class="card">
+      <h2>🏷️ Calculadora do Preço Certo (Aula 5)</h2>
+      <div class="box-info">
+        Pare de cobrar no achismo! Some as <strong>3 partes ensinadas na Aula 5</strong>: Material + Seu Tempo + Custos Fixos divididos por atendimento.
+      </div>
+      <form class="grid" onsubmit="calcularPreco(event)">
+        <input id="prNome" placeholder="Nome do serviço ou produto (ex.: Corte de cabelo)" class="full" required>
+        <div>
+          <label style="font-size:12px;color:var(--muted)">1. Custo de Material (R$)</label>
+          <input id="prMat" type="number" min="0" step="0.01" value="10" required>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted)">2. Valor do Seu Tempo (R$)</label>
+          <input id="prTempo" type="number" min="0" step="0.01" value="40" required>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted)">3. Rateio Custos Fixos do Mês (R$)</label>
+          <input id="prFixo" type="number" min="0" step="0.01" value="10" required>
+        </div>
+        <div>
+          <label style="font-size:12px;color:var(--muted)">Preço que você cobra hoje (R$)</label>
+          <input id="prCobrado" type="number" min="0" step="0.01" value="89.90" required>
+        </div>
+        <button type="submit" class="full">Calcular Custo e Lucro</button>
+      </form>
+      <div id="resPreco" class="calc-res" style="display:none"></div>
+
+      <h3>Meus Preços Calculados Salvos</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Serviço / Produto</th><th>Custo Total</th><th>Preço Cobrado</th><th>Lucro</th><th>Ação</th></tr></thead>
+          <tbody id="tbPrecos"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MÓDULO 6: ROTINA & PLANO 30 DIAS (AULAS 6 E 7) ================= -->
+  <div id="mod-rotina" class="modulo">
+    <div class="card">
+      <h2>✅ Rotina Diária de 1 Hora (Aula 6)</h2>
+      <p style="font-size:14px;color:var(--muted)">Marque os 4 passos todos os dias no mesmo horário:</p>
+      <div id="listaRotina"></div>
+      <button class="sm ghost no-print" style="margin-top:10px" onclick="resetarRotinaDia()">🔄 Desmarcar para novo dia</button>
+    </div>
+
+    <div class="card">
+      <h2>🎯 Meu Plano dos Próximos 30 Dias (Aula 7)</h2>
+      <p style="font-size:14px;color:var(--muted)">Escreva suas 5 linhas e salve no aplicativo para consultar todos os dias:</p>
+      <form class="grid" onsubmit="salvarPlano30(event)">
+        <div class="full">
+          <label style="font-size:13px;font-weight:bold">1. Quantos clientes novos quero atender nos próximos 30 dias?</label>
+          <input id="pl1" placeholder="Ex.: 15 clientes novos">
+        </div>
+        <div class="full">
+          <label style="font-size:13px;font-weight:bold">2. Quanto quero que entre no mês (R$)?</label>
+          <input id="pl2" placeholder="Ex.: R$ 4.500,00">
+        </div>
+        <div class="full">
+          <label style="font-size:13px;font-weight:bold">3. O que vou organizar primeiro se bagunçar de novo?</label>
+          <input id="pl3" placeholder="Ex.: Separar o dinheiro do dia e atualizar a agenda">
+        </div>
+        <div class="full">
+          <label style="font-size:13px;font-weight:bold">4. Quando vou revisar meus preços?</label>
+          <input id="pl4" placeholder="Ex.: Todo dia 1º de cada mês">
+        </div>
+        <div class="full">
+          <label style="font-size:13px;font-weight:bold">5. Como vou me premiar/descansar ao completar os 30 dias?</label>
+          <input id="pl5" placeholder="Ex.: Um domingo livre com a família">
+        </div>
+        <button type="submit" class="full">💾 Salvar Meu Plano de 30 Dias</button>
+      </form>
+      <p id="msgPlano" style="color:var(--ok);font-weight:bold;font-size:14px"></p>
+    </div>
+
+    <div class="card no-print">
+      <h3>Gerenciar Dados de Exemplo</h3>
+      <p style="font-size:13px;color:var(--muted)">Quando quiser começar do zero com os dados reais do seu negócio, limpe os exemplos abaixo.</p>
+      <div class="actions">
+        <button class="sm danger" onclick="limparTudo()">🗑️ Zerar todos os dados</button>
+        <button class="sm navy" onclick="restaurarExemplos()">🔄 Restaurar exemplos do curso</button>
+      </div>
+    </div>
+  </div>
+
 </div>
 
-<div class="card" id="aulas">
-<h2>As 7 aulas</h2>
-<nav class="lesson-nav"><a href="#aula1">Aula 1 — Seus clientes em um só lugar<small>Chega de cliente perdido no papel • 10 minutos</small></a><a href="#aula2">Aula 2 — Sua agenda sem conflito<small>Nunca mais marque 2 clientes no mesmo horário • 10 minutos</small></a><a href="#aula3">Aula 3 — Seu dinheiro separado e visível<small>Você lucrou ou só trabalhou muito esse mês? • 12 minutos</small></a><a href="#aula4">Aula 4 — Seu estoque sem surpresa<small>Não venda o que você não tem • 10 minutos</small></a><a href="#aula5">Aula 5 — Seu preço certo<small>Pare de cobrar no achismo • 12 minutos</small></a><a href="#aula6">Aula 6 — Sua rotina da semana<small>Uma rotina que cabe na sua semana de verdade • 10 minutos</small></a><a href="#aula7">Aula 7 — Revisão e plano dos próximos 30 dias<small>Agora mantém — seu plano dos próximos 30 dias • 10 minutos</small></a></nav>
-<p style="font-size:13px;color:#64748b">São 7 aulas, de 1 a 7. Se só apareceram 5 no seu aparelho, role a página até o fim ou recarregue — as aulas 6 e 7 estão logo abaixo da 5.</p>
-</div>
+<footer>Carlamitertech • @carlamitertech — App Oficial do Curso Organize Seu Negócio em 7 Dias</footer>
 
-<article class="card lesson" id="aula1">
-<h2>Aula 1 — Seus clientes em um só lugar</h2>
-<p><strong>Chega de cliente perdido no papel</strong> • Duração da aula completa: 10 minutos</p>
-<video src="video_1.mp4" controls preload="metadata" playsinline></video>
-<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
-<p>**Título:** Chega de cliente perdido no papel</p>
-<h4>Abertura (0:00–0:30)</h4>
-<p class="fala">Oi, eu sou a Carla, da Carlamitertech. Bem-vinda ao primeiro dia do curso Organize Seu Negócio em 7 Dias. Hoje a gente vai resolver uma coisa simples, mas que muda tudo: colocar os seus clientes em um só lugar. Em dez minutos, você sai daqui com a sua lista pronta para começar.</p>
-<p class="tela"><strong>Na tela:</strong> Dia 1 — Seus clientes em um só lugar</p>
-<h4>O problema (0:30–2:30)</h4>
-<p class="fala">Me diz se isso já aconteceu com você. Um cliente te chama no WhatsApp, você atende, ele some, e depois você não lembra nem o nome dele, nem o que ele comprou, nem quando foi a última vez. Aí, quando você quer mandar uma promoção, ou lembrar ele de voltar, você não tem para quem mandar. Isso acontece porque o cliente está espalhado: um pouco na cabeça, um pouco no caderno, um pouco no WhatsApp, um pouco no papel do balcão. E quando a informação está espalhada, ela se perde. E cliente perdido é venda perdida. Não é falta de esforço. É falta de um lugar só para guardar. Hoje a gente cria esse lugar.</p>
-<p class="tela"><strong>Na tela:</strong> caderno bagunçado, vários papéis, celular com conversas — depois, uma lista limpa.</p>
-<h4>Passo a passo (2:30–8:00)</h4>
-<p class="fala">Pega um caderno, uma planilha no celular, ou abre o sistema que eu vou te mostrar. O que importa é ser um lugar só. Para cada cliente, anota só quatro coisas. Primeiro: nome. Segundo: telefone com WhatsApp. Terceiro: o que ele comprou ou qual serviço fez. Quarto: quando foi a última vez. Não precisa anotar a vida do cliente. Só isso já basta para você lembrar dele, mandar uma mensagem e trazer ele de volta. Começa pelos últimos vinte clientes. Não tenta lembrar de todo mundo de uma vez. Pega as últimas conversas do WhatsApp, pega os últimos papéis do balcão, e anota esses vinte. Vinte já é o suficiente para o primeiro dia. Olha um exemplo comigo. Ana Souza, WhatsApp 31 98765-1010, corte de cabelo, dia 5 de dezembro. Carlos Mendes, WhatsApp 31 98765-2020, barba completa, dia 6 de dezembro. Mariana Lima, WhatsApp 31 98765-3030, corte e barba, dia 8 de dezembro. Pronto. Três clientes, quatro informações cada um. Simples assim. E guarda essa lista sempre no mesmo lugar. Se for no caderno, é sempre esse caderno. Se for no celular, é sempre esse arquivo. O segredo não é a ferramenta. É não trocar de lugar toda semana.</p>
-<p class="tela"><strong>Na tela:</strong> a lista sendo preenchida, linha por linha, com os 3 exemplos acima.</p>
-<h4>Tarefa do dia (8:00–9:00)</h4>
-<p class="fala">A sua tarefa de hoje é: cadastrar vinte clientes. Nome e WhatsApp. Se conseguir anotar o que comprou e quando foi, melhor ainda. Mas o mínimo é nome e WhatsApp. Reserva trinta minutos hoje, sem interrupção, e faz isso. Amanhã a gente usa essa lista.</p>
-<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 1: cadastrar 20 clientes — nome e WhatsApp</p>
-<h4>Fechamento (9:00–10:00)</h4>
-<p class="fala">Marca no checklist: listei meus últimos vinte clientes, anotei nome e WhatsApp, e sei onde essa lista fica guardada. Se você fez isso, o dia 1 está completo. Amanhã a gente organiza a agenda, e você nunca mais vai marcar dois clientes no mesmo horário. Te vejo na aula 2.</p>
-<p class="tela"><strong>Na tela:</strong> checklist do Dia 1 marcado.</p>
-<p>---</p>
-<div class="done-box"><label><input type="checkbox" class="done" data-aula="1"> Marcar aula como concluída</label></div>
-<p><a href="#topo">↑ Voltar ao início</a></p>
-</article>
-
-<article class="card lesson" id="aula2">
-<h2>Aula 2 — Sua agenda sem conflito</h2>
-<p><strong>Nunca mais marque 2 clientes no mesmo horário</strong> • Duração da aula completa: 10 minutos</p>
-<video src="video_2.mp4" controls preload="metadata" playsinline></video>
-<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
-<p>**Título:** Nunca mais marque 2 clientes no mesmo horário</p>
-<h4>Abertura (0:00–0:30)</h4>
-<p class="fala">Oi, bem-vinda ao dia 2. Ontem você organizou os clientes. Hoje a gente organiza a agenda. No fim desta aula, a sua semana vai estar escrita, sem conflito, e com os próximos atendimentos confirmados.</p>
-<p class="tela"><strong>Na tela:</strong> Dia 2 — Sua agenda sem conflito</p>
-<h4>O problema (0:30–2:30)</h4>
-<p class="fala">A agenda bagunça por três erros bem comuns. Primeiro: marcar sem anotar, confiando na memória. Segundo: não confirmar com o cliente no dia anterior. Terceiro: não anotar o horário que o atendimento termina — aí você marca um em cima do outro. E quando isso acontece, o que acontece? Você atrasa, o cliente espera, o próximo cliente fica bravo, e o seu dia vira uma correria. Não é falta de cliente. É falta de agenda escrita.</p>
-<p class="tela"><strong>Na tela:</strong> dois nomes no mesmo horário, um cliente esperando.</p>
-<h4>Passo a passo (2:30–8:00)</h4>
-<p class="fala">Pega a sua agenda — pode ser o caderno, o celular ou o sistema. Escreve a semana inteira, de segunda a sábado, com os horários que você atende. Por exemplo: segunda das 9 às 18, terça das 9 às 18, e assim por diante. Agora escreve os atendimentos que já estão marcados, com nome, horário de início e horário de fim. Se um corte dura uma hora, marca das 9 às 10, não só &quot;9 horas&quot;. O horário de fim é o que evita o conflito. Deixa um espaço entre um atendimento e outro. Dez ou quinze minutos para limpar, organizar e respirar. Quem marca colado, atrasa o dia inteiro. E o passo mais importante: no dia anterior, confirma. Manda uma mensagem simples no WhatsApp: &quot;Oi, Ana! Confirmando seu horário amanhã às 9 horas, tá certo?&quot; Pronto. Quem confirma, aparece. Quem não confirma, você liga ou passa o horário para outra pessoa. Se o cliente faltar, não some com o horário. Anota &quot;faltou&quot; na agenda. Depois de duas faltas, você passa a pedir confirmação ou sinal. Você não precisa brigar com o cliente. Só precisa proteger a sua agenda.</p>
-<p class="tela"><strong>Na tela:</strong> agenda da semana sendo preenchida, com início, fim e intervalo; depois, a mensagem de confirmação no WhatsApp.</p>
-<h4>Tarefa do dia (8:00–9:00)</h4>
-<p class="fala">A sua tarefa de hoje é: montar a agenda da próxima semana e confirmar os três próximos atendimentos no WhatsApp. Só isso. Dez minutos para escrever a semana, cinco minutos para mandar as mensagens.</p>
-<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 2: montar a agenda da semana e confirmar os 3 próximos atendimentos</p>
-<h4>Fechamento (9:00–10:00)</h4>
-<p class="fala">Marca no checklist: minha agenda da semana está escrita, confirmei os próximos atendimentos, e sei o que fazer se o cliente faltar. Dia 2 completo. Amanhã a gente fala de dinheiro — e você vai descobrir se lucrou ou só trabalhou muito esse mês. Te vejo na aula 3.</p>
-<p class="tela"><strong>Na tela:</strong> checklist do Dia 2 marcado.</p>
-<p>---</p>
-<div class="done-box"><label><input type="checkbox" class="done" data-aula="2"> Marcar aula como concluída</label></div>
-<p><a href="#topo">↑ Voltar ao início</a></p>
-</article>
-
-<article class="card lesson" id="aula3">
-<h2>Aula 3 — Seu dinheiro separado e visível</h2>
-<p><strong>Você lucrou ou só trabalhou muito esse mês?</strong> • Duração da aula completa: 12 minutos</p>
-<video src="video_3.mp4" controls preload="metadata" playsinline></video>
-<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
-<p>**Título:** Você lucrou ou só trabalhou muito esse mês?</p>
-<h4>Abertura (0:00–0:30)</h4>
-<p class="fala">Oi, bem-vinda ao dia 3. Hoje é o dia que mais muda a cabeça de quem faz este curso. A gente vai separar o dinheiro da empresa do dinheiro de casa, e descobrir o seu saldo de verdade.</p>
-<p class="tela"><strong>Na tela:</strong> Dia 3 — Seu dinheiro separado e visível</p>
-<h4>O problema (0:30–3:00)</h4>
-<p class="fala">Me diz uma coisa, com sinceridade: no fim do mês, você sabe quanto lucrou? Ou só sabe que trabalhou muito, atendeu muita gente, e o dinheiro sumiu? Isso acontece quando o dinheiro da empresa e o dinheiro de casa ficam no mesmo lugar. Você recebe do cliente, paga o mercado, compra material, paga uma conta de casa, e no fim não sabe o que foi lucro e o que foi gasto. Não precisa de contador para resolver isso. Precisa de uma anotação simples, todo dia, em cinco minutos.</p>
-<p class="tela"><strong>Na tela:</strong> notas e moedas misturadas; depois, duas colunas: &quot;Empresa&quot; e &quot;Casa&quot;.</p>
-<h4>Passo a passo (3:00–9:30)</h4>
-<p class="fala">Todo dia, anota duas coisas. Primeiro: o que entrou. Segundo: o que saiu. Só isso. O que entrou hoje? Por exemplo: corte de cabelo, 89 e 90. Barba completa, 149 e 90. Anota a data, o que foi, e o valor. O que saiu hoje? Material, 60 reais. Anota a data, o que foi, e o valor. No fim do dia, faz uma conta só: o que entrou menos o que saiu. Se entrou 239 e 80 e saiu 60, o saldo do dia é 179 e 80. Pronto. Você não precisa de fórmula. Só de uma subtração por dia. E separa o dinheiro. O dinheiro da empresa fica na conta ou na carteira da empresa. O que é seu, você tira como se fosse o seu salário — um valor fixo por semana ou por mês. Não tira um pouquinho todo dia, porque aí você nunca sabe quanto tirou. E guarda uma parte para repor material. Toda semana, olha o saldo e separa o que precisa para comprar material na próxima semana. Quem não separa, fica sem material no meio da semana e perde atendimento.</p>
-<p class="tela"><strong>Na tela:</strong> tabela simples com data, descrição, entrada, saída e saldo; exemplo com os valores acima.</p>
-<h4>Tarefa do dia (9:30–10:30)</h4>
-<p class="fala">A sua tarefa de hoje é: anotar todas as entradas e saídas do dia, e separar o dinheiro da empresa do dinheiro de casa. Nem que seja com dois envelopes, um escrito &quot;Empresa&quot; e outro escrito &quot;Casa&quot;. Começa hoje.</p>
-<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 3: anotar entradas e saídas do dia e separar o dinheiro</p>
-<h4>Fechamento (10:30–12:00)</h4>
-<p class="fala">Marca no checklist: anotei o que entrou hoje, anotei o que saiu hoje, e sei o meu saldo do dia. Se você fez isso, o dia 3 está completo. E a partir de hoje, todo dia, cinco minutos. Amanhã a gente organiza o estoque, para você nunca mais vender o que não tem. Te vejo na aula 4.</p>
-<p class="tela"><strong>Na tela:</strong> checklist do Dia 3 marcado.</p>
-<p>---</p>
-<div class="done-box"><label><input type="checkbox" class="done" data-aula="3"> Marcar aula como concluída</label></div>
-<p><a href="#topo">↑ Voltar ao início</a></p>
-</article>
-
-<article class="card lesson" id="aula4">
-<h2>Aula 4 — Seu estoque sem surpresa</h2>
-<p><strong>Não venda o que você não tem</strong> • Duração da aula completa: 10 minutos</p>
-<video src="video_4.mp4" controls preload="metadata" playsinline></video>
-<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
-<p>**Título:** Não venda o que você não tem</p>
-<h4>Abertura (0:00–0:30)</h4>
-<p class="fala">Oi, bem-vinda ao dia 4. Hoje a gente organiza o estoque — ou, se você trabalha com serviço, os materiais que você usa para atender. No fim desta aula, você vai saber o que tem, quanto tem, e o que precisa comprar.</p>
-<p class="tela"><strong>Na tela:</strong> Dia 4 — Seu estoque sem surpresa</p>
-<h4>O problema (0:30–2:30)</h4>
-<p class="fala">Já aconteceu de você vender um produto, ou marcar um atendimento, e na hora descobrir que não tinha o material? Ou de comprar material que já tinha, e deixar dinheiro parado na prateleira? Isso acontece quando você não sabe o que tem. E quando você não sabe o que tem, você compra errado: compra o que não precisa, e falta o que precisa.</p>
-<p class="tela"><strong>Na tela:</strong> prateleira vazia de um lado, produto repetido do outro.</p>
-<h4>Passo a passo (2:30–8:00)</h4>
-<p class="fala">Faz uma lista simples. Para cada produto ou material, anota quatro coisas: o nome, a quantidade que você tem hoje, o preço de custo e o preço de venda. Começa pelos dez que você mais usa. Se você tem salão, são os dez produtos que mais usa no atendimento. Se tem loja, são os dez produtos que mais vende. Se tem delivery, são os dez ingredientes que mais usa. Dez já basta para o primeiro dia. Agora marca o ponto de compra: qual é a quantidade mínima para você comprar de novo? Por exemplo: quando a tinta chegar em duas unidades, é hora de comprar. Quando o shampoo chegar na metade, é hora de comprar. Não espera acabar para comprar. Quem espera acabar, perde venda. E toda vez que usar ou vender, dá baixa na lista. Vendeu um, tira um. Usou um, tira um. É só isso. Cinco segundos por vez, e a lista fica sempre certa.</p>
-<p class="tela"><strong>Na tela:</strong> lista com produto, quantidade, custo e venda; exemplo com 10 itens; marcação do ponto de compra.</p>
-<h4>Tarefa do dia (8:00–9:00)</h4>
-<p class="fala">A sua tarefa de hoje é: listar os dez produtos ou materiais que mais usa, com a quantidade que tem hoje. E marcar, em cada um, quando você precisa comprar de novo.</p>
-<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 4: listar os 10 itens principais e a quantidade de cada um</p>
-<h4>Fechamento (9:00–10:00)</h4>
-<p class="fala">Marca no checklist: listei meus dez itens principais, sei a quantidade de cada um, e sei o que preciso comprar esta semana. Dia 4 completo. Amanhã a gente fala de preço — e você vai parar de cobrar no achismo. Te vejo na aula 5.</p>
-<p class="tela"><strong>Na tela:</strong> checklist do Dia 4 marcado.</p>
-<p>---</p>
-<div class="done-box"><label><input type="checkbox" class="done" data-aula="4"> Marcar aula como concluída</label></div>
-<p><a href="#topo">↑ Voltar ao início</a></p>
-</article>
-
-<article class="card lesson" id="aula5">
-<h2>Aula 5 — Seu preço certo</h2>
-<p><strong>Pare de cobrar no achismo</strong> • Duração da aula completa: 12 minutos</p>
-<video src="video_5.mp4" controls preload="metadata" playsinline></video>
-<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
-<p>**Título:** Pare de cobrar no achismo</p>
-<h4>Abertura (0:00–0:30)</h4>
-<p class="fala">Oi, bem-vinda ao dia 5. Hoje a gente acerta o preço. No fim desta aula, você vai saber quanto custa cada serviço ou produto que você vende — e vai parar de cobrar no achismo.</p>
-<p class="tela"><strong>Na tela:</strong> Dia 5 — Seu preço certo</p>
-<h4>O problema (0:30–3:00)</h4>
-<p class="fala">Muita gente cobra barato demais e acha que está ganhando cliente. Mas cobrar barato demais cansa, não paga as contas, e no fim do mês você trabalhou muito e não sobrou nada. E o contrário também acontece: cobrar sem saber por quê, e ficar com medo de aumentar o preço e perder cliente. Nos dois casos, o problema é o mesmo: o preço foi chutado, não foi calculado.</p>
-<p class="tela"><strong>Na tela:</strong> Preço baixo demais = trabalho sem lucro&quot; / &quot;Preço sem conta = medo de aumentar</p>
-<h4>Passo a passo (3:00–9:30)</h4>
-<p class="fala">A conta do preço tem três partes. Primeira: material. Quanto de material você gasta para fazer aquele serviço ou produto? Segunda: o seu tempo. Quanto vale a sua hora de trabalho? Terceira: os custos do mês — aluguel, luz, internet, material de limpeza — divididos pelos atendimentos do mês. Vamos fazer juntos, com um exemplo. Um corte de cabelo. Material: 10 reais. Seu tempo: uma hora, 40 reais. Custos do mês divididos: 10 reais. Total: 60 reais. Se você cobra 89 e 90, você lucra 29 e 90 por corte. Agora você sabe. Não é achismo. É conta. Faz essa conta para os três serviços ou produtos que você mais vende. Não precisa fazer para tudo hoje. Só os três principais. E quando aumentar o preço? Quando a conta mostrar que você está perdendo, ou quando você melhorar o serviço. Aumenta com calma, avisa o cliente antes, e explica o que melhorou. Quem entende o valor, fica. Quem só quer preço baixo, não era o seu cliente.</p>
-<p class="tela"><strong>Na tela:</strong> a conta na tela, passo a passo: material + tempo + custos = custo total; preço − custo = lucro.</p>
-<h4>Tarefa do dia (9:30–10:30)</h4>
-<p class="fala">A sua tarefa de hoje é: recalcular o preço dos três serviços ou produtos que você mais vende, com essa conta de três partes. Anota o custo, o preço e o lucro de cada um.</p>
-<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 5: recalcular o preço dos 3 que mais vende</p>
-<h4>Fechamento (10:30–12:00)</h4>
-<p class="fala">Marca no checklist: sei quanto custa cada serviço ou produto, recalculei meus três preços principais, e sei quando vou aumentar o preço. Dia 5 completo. Amanhã a gente monta a sua rotina da semana, para a organização caber na sua vida de verdade. Te vejo na aula 6.</p>
-<p class="tela"><strong>Na tela:</strong> checklist do Dia 5 marcado.</p>
-<p>---</p>
-<div class="done-box"><label><input type="checkbox" class="done" data-aula="5"> Marcar aula como concluída</label></div>
-<p><a href="#topo">↑ Voltar ao início</a></p>
-</article>
-
-<article class="card lesson" id="aula6">
-<h2>Aula 6 — Sua rotina da semana</h2>
-<p><strong>Uma rotina que cabe na sua semana de verdade</strong> • Duração da aula completa: 10 minutos</p>
-<video src="video_6.mp4" controls preload="metadata" playsinline></video>
-<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
-<p>**Título:** Uma rotina que cabe na sua semana de verdade</p>
-<h4>Abertura (0:00–0:30)</h4>
-<p class="fala">Oi, bem-vinda ao dia 6. Você já organizou clientes, agenda, dinheiro, estoque e preço. Hoje a gente organiza a rotina — para tudo isso continuar funcionando depois que o curso acabar.</p>
-<p class="tela"><strong>Na tela:</strong> Dia 6 — Sua rotina da semana</p>
-<h4>O problema (0:30–2:30)</h4>
-<p class="fala">Quem faz tudo sozinho conhece essa rotina: atende, compra, cobra, posta, limpa, resolve problema — e no fim do dia está exausta, e a organização ficou para depois. E &quot;depois&quot; nunca chega. A organização não precisa de um dia inteiro. Ela precisa de uma hora por dia, no mesmo horário, todos os dias. É isso que a gente vai montar hoje.</p>
-<p class="tela"><strong>Na tela:</strong> uma semana bagunçada, tarefas misturadas; depois, uma semana com blocos organizados.</p>
-<h4>Passo a passo (2:30–8:00)</h4>
-<p class="fala">Separa uma hora por dia para organizar. Pode ser de manhã, antes de abrir, ou no fim do dia, depois de fechar. O horário não importa. O que importa é ser sempre o mesmo horário. Nessa hora, você faz quatro coisas. Primeiro: olha a agenda de amanhã e confirma os atendimentos. Segundo: anota o dinheiro do dia — o que entrou e o que saiu. Terceiro: olha o estoque e vê se falta alguma coisa. Quarto: responde as mensagens que ficaram para trás. Na segunda, você monta a semana: agenda, compras e postagens. No meio da semana, você confere se está no caminho: dinheiro, estoque e agenda. Na sexta, você fecha a semana: quanto entrou, quanto saiu, o que vendeu mais, e o que precisa melhorar na próxima semana. E descansa. Rotina não é trabalhar sem parar. É saber quando parar. Coloca o descanso na rotina também — um dia, uma tarde, um horário. Quem não descansa, não aguenta organizar nada por muito tempo.</p>
-<p class="tela"><strong>Na tela:</strong> rotina da semana, dia por dia, com a hora de organizar marcada; segunda = montar, sexta = fechar.</p>
-<h4>Tarefa do dia (8:00–9:00)</h4>
-<p class="fala">A sua tarefa de hoje é: escrever a sua rotina da próxima semana, com uma hora de organização por dia, no mesmo horário. Escreve no papel e cola onde você vê todo dia.</p>
-<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 6: escrever a rotina da próxima semana, com 1 hora de organização por dia</p>
-<h4>Fechamento (9:00–10:00)</h4>
-<p class="fala">Marca no checklist: minha rotina da semana está escrita, separei uma hora por dia para organizar, e sei o que faço na segunda e na sexta. Dia 6 completo. Amanhã é o último dia: a gente revisa tudo e monta o seu plano dos próximos 30 dias. Te vejo na aula 7.</p>
-<p class="tela"><strong>Na tela:</strong> checklist do Dia 6 marcado.</p>
-<p>---</p>
-<div class="done-box"><label><input type="checkbox" class="done" data-aula="6"> Marcar aula como concluída</label></div>
-<p><a href="#topo">↑ Voltar ao início</a></p>
-</article>
-
-<article class="card lesson" id="aula7">
-<h2>Aula 7 — Revisão e plano dos próximos 30 dias</h2>
-<p><strong>Agora mantém — seu plano dos próximos 30 dias</strong> • Duração da aula completa: 10 minutos</p>
-<video src="video_7.mp4" controls preload="metadata" playsinline></video>
-<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
-<p>**Título:** Agora mantém — seu plano dos próximos 30 dias</p>
-<h4>Abertura (0:00–0:30)</h4>
-<p class="fala">Oi, bem-vinda ao dia 7, o último dia do curso. Hoje a gente revisa tudo o que você fez em seis dias, e monta o seu plano dos próximos 30 dias. Em dez minutos, você sai daqui sabendo exatamente o que manter.</p>
-<p class="tela"><strong>Na tela:</strong> Dia 7 — Revisão e plano dos próximos 30 dias</p>
-<h4>Revisão (0:30–4:00)</h4>
-<p class="fala">Vamos revisar juntos, bem rápido. Dia 1: você colocou os clientes em um só lugar. Dia 2: organizou a agenda sem conflito. Dia 3: separou o dinheiro e descobriu o saldo. Dia 4: listou o estoque e sabe o que precisa comprar. Dia 5: recalculou o preço e parou de cobrar no achismo. Dia 6: montou uma rotina que cabe na sua semana. Olha para trás e vê o quanto mudou em seis dias. Não foi mágica. Foi um passo por dia, com uma tarefa por dia. E agora você tem um negócio organizado — não perfeito, mas organizado. E organizado já é muito melhor do que bagunçado.</p>
-<p class="tela"><strong>Na tela:</strong> os 6 dias, um por um, com um check em cada.</p>
-<h4>O que manter (4:00–7:00)</h4>
-<p class="fala">A partir de agora, mantém três coisas. Todo dia, cinco minutos: anota o dinheiro do dia e confirma a agenda de amanhã. Toda semana, trinta minutos: revisa clientes, estoque e agenda, e fecha o saldo da semana. Todo mês, uma hora: revisa os preços, os números e o plano do próximo mês. E olha três números toda semana. Primeiro: quanto entrou. Segundo: quanto saiu. Terceiro: quantos clientes novos você atendeu. Se esses três números estão subindo ou estáveis, o seu negócio está no caminho certo.</p>
-<p class="tela"><strong>Na tela:</strong> Todo dia: 5 min&quot; / &quot;Toda semana: 30 min&quot; / &quot;Todo mês: 1 hora&quot; — e os 3 números da semana.</p>
-<h4>Plano de 30 dias (7:00–9:00)</h4>
-<p class="fala">Agora escreve o seu plano dos próximos 30 dias em cinco linhas. Linha 1: quantos clientes novos você quer atender. Linha 2: quanto você quer que entre no mês. Linha 3: o que você vai organizar primeiro, se bagunçar de novo. Linha 4: quando você vai revisar os preços. Linha 5: o que você vai fazer quando completar os 30 dias — se premiar, descansar, comemorar. Escreve e guarda onde você vê todo dia. Plano que fica só na cabeça, some. Plano escrito, você cumpre.</p>
-<p class="tela"><strong>Na tela:</strong> o plano de 5 linhas sendo escrito.</p>
-<h4>Fechamento do curso (9:00–10:00)</h4>
-<p class="fala">Parabéns. Você completou os 7 dias. Você organizou o seu negócio — clientes, agenda, dinheiro, estoque, preço, rotina e plano. Isso não é pouca coisa. É o começo de um negócio que trabalha para você, e não o contrário. E se você quiser continuar, o próximo passo é ter um sistema pronto para guardar tudo isso em um só lugar, no celular, sem papel. É o pacote dos 30 sistemas da Carlamitertech. Mas mesmo sem sistema, o que você aprendeu aqui já muda o seu dia a dia. Obrigada por ter feito o curso comigo. Marca no checklist, guarda o seu plano, e me conta nos comentários: o que mudou no seu negócio nesses 7 dias? Te vejo no próximo curso. Tchau!</p>
-<p class="tela"><strong>Na tela:</strong> Parabéns! Você completou os 7 dias&quot; + checklist do Dia 7 marcado + &quot;Comenta: o que mudou no seu negócio?</p>
-<div class="done-box"><label><input type="checkbox" class="done" data-aula="7"> Marcar aula como concluída</label></div>
-<p><a href="#topo">↑ Voltar ao início</a></p>
-</article>
-
-<div id="apostila">
-<div class="card">
-<h2>🎁 Apostila — brinde do curso</h2>
-<p>Resumo das 7 aulas, checklists, tarefas e modelos prontos para imprimir e usar. É a apostila completa, dentro deste mesmo arquivo.</p>
-<p class="no-print"><button onclick="imprimirApostila()">🖨️ Imprimir / Salvar apostila em PDF</button> <button class="navy" onclick="baixarApostilaPDF()">⬇️ Baixar apostila em PDF</button></p>
-<p style="font-size:13px;color:#64748b">No celular, toque em imprimir e escolha "Salvar como PDF". No computador, use Ctrl+P e escolha "Salvar como PDF". Só a apostila será impressa.</p>
-</div>
-<section class="card">
-<h2>Dia 1 — Seus clientes em um só lugar</h2>
-<p><strong>Chega de cliente perdido no papel</strong></p>
-<p><strong>O que você aprende:</strong> Cadastre 20 clientes com nome e WhatsApp.</p>
-<p><strong>Tarefa do dia:</strong> Cadastre 20 clientes com nome e WhatsApp.</p>
-</section>
-
-<section class="card">
-<h2>Dia 2 — Sua agenda sem conflito</h2>
-<p><strong>Nunca mais marque 2 clientes no mesmo horário</strong></p>
-<p><strong>O que você aprende:</strong> Monte a agenda da próxima semana e confirme os 3 próximos atendimentos.</p>
-<p><strong>Tarefa do dia:</strong> Monte a agenda da próxima semana e confirme os 3 próximos atendimentos.</p>
-</section>
-
-<section class="card">
-<h2>Dia 3 — Seu dinheiro separado e visível</h2>
-<p><strong>Você lucrou ou só trabalhou muito esse mês?</strong></p>
-<p><strong>O que você aprende:</strong> Anote as entradas e saídas do dia e separe o dinheiro da empresa.</p>
-<p><strong>Tarefa do dia:</strong> Anote as entradas e saídas do dia e separe o dinheiro da empresa.</p>
-</section>
-
-<section class="card">
-<h2>Dia 4 — Seu estoque sem surpresa</h2>
-<p><strong>Não venda o que você não tem</strong></p>
-<p><strong>O que você aprende:</strong> Liste os 10 produtos ou materiais que mais usa e a quantidade de cada um.</p>
-<p><strong>Tarefa do dia:</strong> Liste os 10 produtos ou materiais que mais usa e a quantidade de cada um.</p>
-</section>
-
-<section class="card">
-<h2>Dia 5 — Seu preço certo</h2>
-<p><strong>Pare de cobrar no achismo</strong></p>
-<p><strong>O que você aprende:</strong> Recalcule o preço dos 3 serviços ou produtos que mais vende.</p>
-<p><strong>Tarefa do dia:</strong> Recalcule o preço dos 3 serviços ou produtos que mais vende.</p>
-</section>
-
-<section class="card">
-<h2>Dia 6 — Sua rotina da semana</h2>
-<p><strong>Uma rotina que cabe na sua semana de verdade</strong></p>
-<p><strong>O que você aprende:</strong> Escreva a rotina da próxima semana, com 1 hora de organização por dia.</p>
-<p><strong>Tarefa do dia:</strong> Escreva a rotina da próxima semana, com 1 hora de organização por dia.</p>
-</section>
-
-<section class="card">
-<h2>Dia 7 — Revisão e plano dos próximos 30 dias</h2>
-<p><strong>Agora mantém — seu plano dos próximos 30 dias</strong></p>
-<p><strong>O que você aprende:</strong> Escreva seu plano dos próximos 30 dias em 5 linhas.</p>
-<p><strong>Tarefa do dia:</strong> Escreva seu plano dos próximos 30 dias em 5 linhas.</p>
-</section>
-
-<section class="card">
-<h2>Checklists dos 7 dias — marque o que fez</h2>
-<table>
-<tr><th>Dia</th><th>Checklist</th></tr>
-<tr><td>1 — Clientes</td><td>☐ 20 clientes listados &nbsp; ☐ Nome e WhatsApp &nbsp; ☐ Sei onde a lista fica</td></tr>
-<tr><td>2 — Agenda</td><td>☐ Agenda da semana escrita &nbsp; ☐ Próximos atendimentos confirmados &nbsp; ☐ Sei o que fazer se o cliente faltar</td></tr>
-<tr><td>3 — Dinheiro</td><td>☐ Entradas anotadas &nbsp; ☐ Saídas anotadas &nbsp; ☐ Saldo do dia conhecido</td></tr>
-<tr><td>4 — Estoque</td><td>☐ 10 itens listados &nbsp; ☐ Quantidade conhecida &nbsp; ☐ Sei o que comprar</td></tr>
-<tr><td>5 — Preço</td><td>☐ Custo conhecido &nbsp; ☐ 3 preços recalculados &nbsp; ☐ Sei quando aumentar</td></tr>
-<tr><td>6 — Rotina</td><td>☐ Rotina escrita &nbsp; ☐ 1 hora por dia separada &nbsp; ☐ Sei o que faço na segunda e na sexta</td></tr>
-<tr><td>7 — Revisão</td><td>☐ Revisão feita &nbsp; ☐ Plano de 30 dias escrito &nbsp; ☐ Sei meus 3 números da semana</td></tr>
-</table>
-</section>
-
-<section class="card">
-<h2>Os 3 números da semana</h2>
-<p>Olhe estes 3 números toda semana. Se estão subindo ou estáveis, seu negócio está no caminho certo.</p>
-<table>
-<tr><th>Número</th><th>Esta semana</th><th>Semana passada</th></tr>
-<tr><td>1. Quanto entrou (R$)</td><td></td><td></td></tr>
-<tr><td>2. Quanto saiu (R$)</td><td></td><td></td></tr>
-<tr><td>3. Quantos clientes novos atendi</td><td></td><td></td></tr>
-</table>
-</section>
-
-<section class="card">
-<h2>Plano dos próximos 30 dias — modelo em 5 linhas</h2>
-<p>Escreva e guarde onde você vê todo dia. Plano que fica só na cabeça, some. Plano escrito, você cumpre.</p>
-<table>
-<tr><th>Linha</th><th>Escreva aqui</th></tr>
-<tr><td>1. Quantos clientes novos quero atender</td><td></td></tr>
-<tr><td>2. Quanto quero que entre no mês (R$)</td><td></td></tr>
-<tr><td>3. O que vou organizar primeiro, se bagunçar de novo</td><td></td></tr>
-<tr><td>4. Quando vou revisar os preços</td><td></td></tr>
-<tr><td>5. O que vou fazer quando completar os 30 dias</td><td></td></tr>
-</table>
-</section>
-
-<section class="card">
-<h2>Modelo — lista de clientes</h2>
-<table><tr><th>Nome</th><th>WhatsApp</th><th>O que comprou</th><th>Última vez</th></tr>
-<tr><td>Ana Souza</td><td>(31) 98765-1010</td><td>Corte de cabelo</td><td>05/12</td></tr>
-<tr><td>Carlos Mendes</td><td>(31) 98765-2020</td><td>Barba completa</td><td>06/12</td></tr>
-<tr><td>Mariana Lima</td><td>(31) 98765-3030</td><td>Corte e barba</td><td>08/12</td></tr>
-<tr><td></td><td></td><td></td><td></td></tr>
-<tr><td></td><td></td><td></td><td></td></tr>
-</table>
-</section>
-
-<section class="card">
-<h2>Modelo — controle financeiro simples</h2>
-<table><tr><th>Data</th><th>O que foi</th><th>Entrada (R$)</th><th>Saída (R$)</th><th>Saldo (R$)</th></tr>
-<tr><td>05/12</td><td>Corte de cabelo</td><td>89,90</td><td></td><td></td></tr>
-<tr><td>06/12</td><td>Barba completa</td><td>149,90</td><td></td><td></td></tr>
-<tr><td>07/12</td><td>Material</td><td></td><td>60,00</td><td></td></tr>
-<tr><td></td><td></td><td></td><td></td><td></td></tr>
-</table>
-<p><strong>Conta do preço:</strong> material + seu tempo + custos do mês = custo total. Preço − custo = lucro. Exemplo do curso: material R$ 10 + tempo R$ 40 + custos R$ 10 = R$ 60. Preço R$ 89,90 − R$ 60 = lucro de R$ 29,90.</p>
-</section>
-
-<section class="card">
-<h2>Frases prontas para o WhatsApp</h2>
-<p><strong>Confirmação:</strong> "Oi, Ana! Confirmando seu horário amanhã às 9 horas, tá certo?"</p>
-<p><strong>Lembrete:</strong> "Oi! Passando para lembrar do seu horário hoje às 9 horas. Te espero!"</p>
-<p><strong>Cobrança:</strong> "Oi! Tudo bem? Passando para lembrar do pagamento de R$ ___, combinado para hoje. Obrigada!"</p>
-</section>
-
-<section class="card">
-<h2>Manutenção — o que manter depois do curso</h2>
-<p><strong>Todo dia (5 minutos):</strong> anote o dinheiro do dia e confirme a agenda de amanhã.</p>
-<p><strong>Toda semana (30 minutos):</strong> revise clientes, estoque e agenda, e feche o saldo da semana.</p>
-<p><strong>Todo mês (1 hora):</strong> revise os preços, os números e o plano do próximo mês.</p>
-</section>
-</div>
-
-<div id="estoque">
-<div class="card">
-<h2>📦 Controle de Estoque — prática do curso</h2>
-<p>Pratique a Aula 4 aqui: liste seus produtos, dê entrada e saída, e nunca mais venda o que você não tem. Os dados ficam salvos neste aparelho (navegador). Exporte o CSV antes de trocar de aparelho.</p>
-<p class="no-print"><button id="installEstoqueBtn" class="btn" onclick="instalarAppEstoque()">📲 Baixar o app no celular</button> <a class="btn navy" href="estoque-app.html" download="controle-de-estoque-carlamitertech.html">⬇️ Baixar o arquivo do app</a></p>
-<p id="installEstoqueMsg" style="font-size:14px;color:#475569">Toque em "Baixar o app no celular": no Android (Chrome) aparece o botão de instalar. No iPhone, toque em Compartilhar e depois em "Adicionar à Tela de Início". Depois de instalado, o app abre direto na tela inicial, como um aplicativo, e funciona offline.</p>
-<p><a class="btn navy" href="#topo">← Voltar ao curso</a> <a class="btn" href="#apostila">Abrir a apostila →</a></p>
-</div>
-<div class="card"><h2>Dashboard</h2><div class="cards">
-<div class="stat">Produtos<b id="tProdutos">0</b></div>
-<div class="stat">Em estoque baixo<b id="tBaixo">0</b></div>
-<div class="stat">Valor em estoque (custo)<b id="tValorCusto">R$ 0,00</b></div>
-<div class="stat">Valor em estoque (venda)<b id="tValorVenda">R$ 0,00</b></div>
-</div><p id="dashResumo"></p></div>
-<div class="card">
-<input id="busca" placeholder="Buscar produto… ex.: shampoo, tinta" oninput="render()">
-<div class="tabs">
-<button class="active" onclick="showTab('produtos',this)">Produtos</button>
-<button onclick="showTab('mov',this)">Movimentações</button>
-<button onclick="showTab('baixo',this)">⚠️ Estoque baixo</button>
-</div>
-
-<section id="produtos" class="active">
-<h2>Adicionar produto</h2>
-<form onsubmit="addProduto(event)">
-<input id="pNome" placeholder="Nome do produto (ex.: Shampoo 500 ml)" required>
-<input id="pCat" placeholder="Categoria (ex.: Cabelo, Material, Venda)">
-<input id="pQtd" type="number" min="0" step="1" placeholder="Quantidade atual" required>
-<input id="pCusto" type="number" min="0" step="0.01" placeholder="Preço de custo (R$)" required>
-<input id="pVenda" type="number" min="0" step="0.01" placeholder="Preço de venda (R$)" required>
-<input id="pMin" type="number" min="0" step="1" placeholder="Quantidade mínima (alerta)" required>
-<button type="submit" class="full">Adicionar produto</button>
-</form>
-<table><thead><tr><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Custo</th><th>Venda</th><th>Mín.</th><th>Status</th><th></th></tr></thead><tbody id="listaProdutos"></tbody></table>
-</section>
-
-<section id="mov">
-<h2>Registrar movimentação (entrada ou saída)</h2>
-<form onsubmit="addMov(event)">
-<select id="mProd" required></select>
-<select id="mTipo"><option value="entrada">Entrada (comprou / recebeu)</option><option value="saida">Saída (vendeu / usou)</option></select>
-<input id="mQtd" type="number" min="1" step="1" placeholder="Quantidade" required>
-<input id="mData" type="date" required>
-<input id="mMotivo" placeholder="Motivo (ex.: venda, uso no atendimento, compra)" class="full" required>
-<button type="submit" class="full">Registrar movimentação</button>
-</form>
-<table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd.</th><th>Motivo</th></tr></thead><tbody id="listaMov"></tbody></table>
-</section>
-
-<section id="baixo">
-<h2>⚠️ Estoque baixo — comprar de novo</h2>
-<p>Estes produtos estão na quantidade mínima ou abaixo dela. Compre antes de acabar — quem espera acabar, perde venda.</p>
-<table><thead><tr><th>Produto</th><th>Qtd.</th><th>Mín.</th><th>Falta</th><th>Preço de venda</th></tr></thead><tbody id="listaBaixo"></tbody></table>
-</section>
-
-<div class="actions no-print">
-<button onclick="exportCSV()">Exportar CSV</button>
-<button class="navy" onclick="window.print()">Imprimir</button>
-<button class="danger" onclick="limparExemplos()">Limpar dados de exemplo</button>
-<button class="navy" onclick="restaurarExemplos()">Restaurar exemplos</button>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h2>Próximo passo</h2>
-<p>Você completou os 7 dias? O próximo passo é ter um sistema pronto para guardar tudo isso em um só lugar, no celular, sem papel — o pacote dos 30 sistemas da Carlamitertech. Mas mesmo sem sistema, o que você aprendeu aqui já muda o seu dia a dia.</p>
-<p><a class="btn" href="#estoque">Praticar agora no controle de estoque →</a></p>
-</div>
-</div>
-<footer>Feito com Carlamitertech — @carlamitertech • Organize Seu Negócio em 7 Dias</footer>
 <script>
-var KEY='cm_curso_progresso';
-function loadProgress(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
-var progress=loadProgress();
-function saveProgress(){localStorage.setItem(KEY,JSON.stringify(progress));updateBar();}
-function updateBar(){
-  var done=Object.keys(progress).filter(function(k){return progress[k];}).length;
-  document.getElementById('bar').style.width=(done/7*100)+'%';
-  document.getElementById('progressText').textContent=done+' de 7 aulas concluídas';
-  if(done===7){document.getElementById('progressText').textContent='🎉 Parabéns! Você completou os 7 dias!';}
-}
-document.querySelectorAll('.done').forEach(function(cb){
-  cb.checked=!!progress[cb.dataset.aula];
-  cb.addEventListener('change',function(){progress[cb.dataset.aula]=cb.checked;saveProgress();});
-});
-updateBar();
-function imprimirApostila(){
-  document.body.classList.add('print-apostila');
-  window.print();
-  setTimeout(function(){document.body.classList.remove('print-apostila');}, 1000);
-}
-function baixarApostilaPDF(){
-  imprimirApostila();
-  alert('Na janela que abriu, escolha "Salvar como PDF" (no celular, toque em imprimir e escolha "Salvar como PDF"). Só a apostila será salva, sem o resto do curso.');
-}
-window.addEventListener('afterprint', function(){document.body.classList.remove('print-apostila');});
-function instalarAppEstoque(){
-  var msg=document.getElementById('installEstoqueMsg');
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(choice){
-      if(choice && choice.outcome==='accepted'){msg.textContent='Pronto! O app está sendo instalado. Procure o ícone "Organize 7 Dias" na sua tela inicial.';}
-      else{msg.textContent='Instalação cancelada. Você pode tentar de novo quando quiser.';}
-      deferredPrompt=null;
-    });
-    return;
-  }
-  var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if(isIOS){msg.textContent='No iPhone: toque em Compartilhar (o quadrado com a seta), role e toque em "Adicionar à Tela de Início" e depois em "Adicionar". O app vai aparecer na sua tela inicial.';}
-  else{msg.textContent='Para instalar: abra este site no Chrome do celular, toque nos 3 pontinhos no canto e toque em "Instalar app" ou "Adicionar à tela inicial". Se já estiver instalado, o app já está na sua tela inicial com o nome "Organize 7 Dias".';}
-}
-var deferredPrompt=null;var installBtn=document.getElementById('installBtn');
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-block';});
-installBtn.addEventListener('click',function(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;installBtn.style.display='none';});});
-</script>
-<script>
+const DB_KEY = 'cm_app_negocio_v1';
 
-var KEY="cm_curso_estoque";
-var SEED={"produtos": [
- {"nome": "Shampoo 500 ml", "cat": "Cabelo", "qtd": 8, "custo": 18.00, "venda": 34.90, "min": 5},
- {"nome": "Tinta para cabelo", "cat": "Cabelo", "qtd": 2, "custo": 22.50, "venda": 45.00, "min": 4},
- {"nome": "Lâmina / material de barbear", "cat": "Material", "qtd": 15, "custo": 6.00, "venda": 12.00, "min": 10}
-], "movs": [
- {"data": "2026-12-05", "produto": "Shampoo 500 ml", "tipo": "saida", "qtd": 1, "motivo": "Uso no atendimento"},
- {"data": "2026-12-06", "produto": "Tinta para cabelo", "tipo": "saida", "qtd": 1, "motivo": "Venda"},
- {"data": "2026-12-07", "produto": "Shampoo 500 ml", "tipo": "entrada", "qtd": 5, "motivo": "Compra no fornecedor"}
-]};
-function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.produtos)return d;}catch(e){}return JSON.parse(JSON.stringify(SEED));}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));}
-var state=load();
-function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
-function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function isLow(p){return p.qtd<=p.min;}
-function render(){
-  var q=(document.getElementById('busca').value||'').toLowerCase();
-  var baixos=state.produtos.filter(isLow);
-  var vc=state.produtos.reduce(function(a,p){return a+p.qtd*Number(p.custo||0);},0);
-  var vv=state.produtos.reduce(function(a,p){return a+p.qtd*Number(p.venda||0);},0);
-  document.getElementById('tProdutos').textContent=state.produtos.length;
-  document.getElementById('tBaixo').textContent=baixos.length;
-  document.getElementById('tValorCusto').textContent=brl(vc);
-  document.getElementById('tValorVenda').textContent=brl(vv);
-  document.getElementById('dashResumo').textContent='Você tem '+state.produtos.length+' produtos. '+(baixos.length?baixos.length+' em estoque baixo: '+baixos.map(function(p){return p.nome;}).join(', ')+'. Compre antes de acabar.':'Nenhum produto em estoque baixo. Parabéns!');
-  var list=state.produtos.map(function(p,i){return {p:p,i:i};}).filter(function(x){return !q||x.p.nome.toLowerCase().includes(q)||(x.p.cat||'').toLowerCase().includes(q);});
-  document.getElementById('listaProdutos').innerHTML=list.map(function(x){
-    var p=x.p,i=x.i;
-    return '<tr class="'+(isLow(p)?'low':'')+'"><td><b>'+esc(p.nome)+'</b></td><td>'+esc(p.cat)+'</td><td>'+p.qtd+'</td><td>'+brl(Number(p.custo||0))+'</td><td>'+brl(Number(p.venda||0))+'</td><td>'+p.min+'</td><td><span class="badge'+(isLow(p)?' low':'')+'">'+(isLow(p)?'⚠️ Comprar':'OK')+'</span></td><td><button onclick="ajustar('+i+',1)">+1</button> <button onclick="ajustar('+i+',-1)">−1</button> <button class="danger" onclick="delProduto('+i+')">Excluir</button></td></tr>';
-  }).join('')||'<tr><td colspan="8">Nenhum produto encontrado. Adicione o primeiro acima.</td></tr>';
-  document.getElementById('mProd').innerHTML=state.produtos.map(function(p,i){return '<option value="'+i+'">'+esc(p.nome)+' (estoque: '+p.qtd+')</option>';}).join('');
-  document.getElementById('listaMov').innerHTML=state.movs.slice().reverse().map(function(m){return '<tr><td>'+esc(m.data)+'</td><td>'+esc(m.produto)+'</td><td>'+esc(m.tipo)+'</td><td>'+m.qtd+'</td><td>'+esc(m.motivo)+'</td></tr>';}).join('')||'<tr><td colspan="5">Nenhuma movimentação registrada.</td></tr>';
-  document.getElementById('listaBaixo').innerHTML=baixos.map(function(p){return '<tr class="low"><td><b>'+esc(p.nome)+'</b></td><td>'+p.qtd+'</td><td>'+p.min+'</td><td>'+Math.max(0,p.min-p.qtd+1)+'</td><td>'+brl(Number(p.venda||0))+'</td></tr>';}).join('')||'<tr><td colspan="5">Nenhum produto em estoque baixo.</td></tr>';
-}
-function showTab(id,btn){document.querySelectorAll('#estoque section').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');document.querySelectorAll('#estoque .tabs button').forEach(function(b){b.classList.remove('active');});if(btn)btn.classList.add('active');}
-function addProduto(e){e.preventDefault();state.produtos.push({nome:document.getElementById('pNome').value,cat:document.getElementById('pCat').value,qtd:Number(document.getElementById('pQtd').value),custo:Number(document.getElementById('pCusto').value),venda:Number(document.getElementById('pVenda').value),min:Number(document.getElementById('pMin').value)});save();render();e.target.reset();}
-function delProduto(i){if(confirm('Excluir este produto?')){state.produtos.splice(i,1);save();render();}}
-function ajustar(i,d){var p=state.produtos[i];var nq=p.qtd+d;if(nq<0){alert('A quantidade não pode ficar negativa.');return;}p.qtd=nq;state.movs.push({data:new Date().toISOString().slice(0,10),produto:p.nome,tipo:d>0?'entrada':'saida',qtd:Math.abs(d),motivo:'Ajuste rápido (+1 / −1)'});save();render();}
-function addMov(e){e.preventDefault();var i=Number(document.getElementById('mProd').value);var tipo=document.getElementById('mTipo').value;var qtd=Number(document.getElementById('mQtd').value);var p=state.produtos[i];if(!p)return;if(tipo==='saida'&&qtd>p.qtd){alert('Você só tem '+p.qtd+' em estoque. Não dá para dar saída de '+qtd+'.');return;}p.qtd+= (tipo==='entrada'?qtd:-qtd);state.movs.push({data:document.getElementById('mData').value,produto:p.nome,tipo:tipo,qtd:qtd,motivo:document.getElementById('mMotivo').value});save();render();e.target.reset();}
-function exportCSV(){var rows=[['Produto','Categoria','Quantidade','Custo (R$)','Venda (R$)','Mínimo']];state.produtos.forEach(function(p){rows.push([p.nome,p.cat,p.qtd,p.custo,p.venda,p.min]);});rows.push([]);rows.push(['Movimentações']);rows.push(['Data','Produto','Tipo','Quantidade','Motivo']);state.movs.forEach(function(m){rows.push([m.data,m.produto,m.tipo,m.qtd,m.motivo]);});var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(';');}).join('\n');var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='controle-estoque-exportacao.csv';a.click();}
-function limparExemplos(){if(confirm('Limpar todos os dados? Os dados serão apagados deste navegador.')){state={produtos:[],movs:[]};save();render();}}
-function restaurarExemplos(){if(confirm('Restaurar os produtos e movimentações de exemplo?')){state=JSON.parse(JSON.stringify(SEED));save();render();}}
-render();
+const DEFAULT_DB = {
+  produtos: [
+    {nome: 'Shampoo 500 ml', cat: 'Cabelo', qtd: 8, min: 5, custo: 18.00, venda: 34.90},
+    {nome: 'Tinta para cabelo', cat: 'Cabelo', qtd: 2, min: 4, custo: 22.50, venda: 45.00},
+    {nome: 'Lâmina / material de barbear', cat: 'Material', qtd: 15, min: 10, custo: 6.00, venda: 12.00}
+  ],
+  movEstoque: [
+    {data: '2026-12-05', produto: 'Shampoo 500 ml', tipo: 'saida', qtd: 1, motivo: 'Uso no atendimento'},
+    {data: '2026-12-06', produto: 'Tinta para cabelo', tipo: 'saida', qtd: 1, motivo: 'Venda'},
+    {data: '2026-12-07', produto: 'Shampoo 500 ml', tipo: 'entrada', qtd: 5, motivo: 'Compra no fornecedor'}
+  ],
+  clientes: [
+    {nome: 'Ana Souza', whats: '31987651010', serv: 'Corte de cabelo', data: '2026-12-05'},
+    {nome: 'Carlos Mendes', whats: '31987652020', serv: 'Barba completa', data: '2026-12-06'},
+    {nome: 'Mariana Lima', whats: '31987653030', serv: 'Corte e barba', data: '2026-12-08'}
+  ],
+  agenda: [
+    {data: new Date().toISOString().slice(0,10), inicio: '09:00', fim: '10:00', cliente: 'Ana Souza', whats: '31987651010', serv: 'Corte de cabelo', status: 'Confirmado'},
+    {data: new Date().toISOString().slice(0,10), inicio: '10:15', fim: '11:00', cliente: 'Carlos Mendes', whats: '31987652020', serv: 'Barba completa', status: 'Pendente'}
+  ],
+  financeiro: [
+    {data: '2026-12-05', desc: 'Corte de cabelo (Ana)', tipo: 'entrada', valor: 89.90},
+    {data: '2026-12-06', desc: 'Barba completa (Carlos)', tipo: 'entrada', valor: 149.90},
+    {data: '2026-12-07', desc: 'Compra de material', tipo: 'saida', valor: 60.00}
+  ],
+  precos: [
+    {nome: 'Corte de cabelo (exemplo Aula 5)', custo: 60.00, cobrado: 89.90, lucro: 29.90}
+  ],
+  rotina: [false, false, false, false],
+  plano30: {pl1: '', pl2: '', pl3: '', pl4: '', pl5: ''}
+};
 
-</script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./sw.js').catch(function () {});
+function loadDB() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DB_KEY));
+    if (raw && Array.isArray(raw.produtos)) return Object.assign(JSON.parse(JSON.stringify(DEFAULT_DB)), raw);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DB));
+}
+
+let db = loadDB();
+function saveDB() { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+function brl(v) { return Number(v || 0).toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'}); }
+function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function hojeISO() { return new Date().toISOString().slice(0,10); }
+
+function abrirModulo(id, btn) {
+  document.querySelectorAll('.modulo').forEach(m => m.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-app button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function toggleSecaoEst(id) {
+  ['est-lista','est-mov','est-baixo'].forEach(s => {
+    document.getElementById(s).style.display = (s === id) ? 'block' : 'none';
   });
 }
+
+function renderEstoque() {
+  const q = (document.getElementById('buscaProd').value || '').toLowerCase();
+  const baixos = db.produtos.filter(p => p.qtd <= p.min);
+  const totCusto = db.produtos.reduce((a, p) => a + (p.qtd * p.custo), 0);
+  const totVenda = db.produtos.reduce((a, p) => a + (p.qtd * p.venda), 0);
+
+  document.getElementById('stProdutos').textContent = db.produtos.length;
+  document.getElementById('stBaixo').textContent = baixos.length;
+  document.getElementById('stCusto').textContent = brl(totCusto);
+  document.getElementById('stVenda').textContent = brl(totVenda);
+  document.getElementById('stResumo').textContent = baixos.length
+    ? '⚠️ Atenção: ' + baixos.length + ' item(ns) no mínimo ou abaixo: ' + baixos.map(p => p.nome).join(', ') + '.'
+    : '✅ Tudo certo! Nenhum produto em estoque baixo.';
+
+  const filtrados = db.produtos.map((p, i) => ({p, i})).filter(x =>
+    !q || x.p.nome.toLowerCase().includes(q) || (x.p.cat || '').toLowerCase().includes(q)
+  );
+
+  document.getElementById('tbProdutos').innerHTML = filtrados.map(({p, i}) => {
+    const low = p.qtd <= p.min;
+    return `<tr class="${low ? 'low' : ''}">
+      <td><b>${esc(p.nome)}</b></td>
+      <td>${esc(p.cat || '-')}</td>
+      <td><b>${p.qtd}</b></td>
+      <td>${p.min}</td>
+      <td>${brl(p.custo)}</td>
+      <td>${brl(p.venda)}</td>
+      <td><span class="badge ${low ? 'low' : 'ok'}">${low ? '⚠️ Comprar' : 'OK'}</span></td>
+      <td style="white-space:nowrap">
+        <button class="sm" onclick="ajustarEst(${i},1)">+1</button>
+        <button class="sm navy" onclick="ajustarEst(${i},-1)">−1</button>
+        <button class="sm danger" onclick="delProduto(${i})">✕</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="8">Nenhum produto cadastrado.</td></tr>';
+
+  document.getElementById('mProd').innerHTML = db.produtos.map((p, i) =>
+    `<option value="${i}">${esc(p.nome)} (atual: ${p.qtd})</option>`
+  ).join('');
+
+  document.getElementById('tbMovEstoque').innerHTML = db.movEstoque.slice().reverse().map(m =>
+    `<tr><td>${esc(m.data)}</td><td>${esc(m.produto)}</td><td><span class="badge ${m.tipo==='entrada'?'ok':'warn'}">${m.tipo==='entrada'?'Entrada':'Saída'}</span></td><td>${m.qtd}</td><td>${esc(m.motivo)}</td></tr>`
+  ).join('') || '<tr><td colspan="5">Nenhuma movimentação ainda.</td></tr>';
+
+  document.getElementById('tbBaixo').innerHTML = baixos.map(p =>
+    `<tr class="low"><td><b>${esc(p.nome)}</b></td><td>${p.qtd}</td><td>${p.min}</td><td>${Math.max(1, (p.min - p.qtd) + 2)} un.</td><td>${brl(p.custo)}</td></tr>`
+  ).join('') || '<tr><td colspan="5">Nenhum item precisando de reposição.</td></tr>';
+}
+
+function addProduto(e) {
+  e.preventDefault();
+  db.produtos.push({
+    nome: document.getElementById('pNome').value.trim(),
+    cat: document.getElementById('pCat').value.trim(),
+    qtd: Number(document.getElementById('pQtd').value),
+    min: Number(document.getElementById('pMin').value),
+    custo: Number(document.getElementById('pCusto').value),
+    venda: Number(document.getElementById('pVenda').value)
+  });
+  saveDB(); renderEstoque(); e.target.reset();
+}
+
+function ajustarEst(i, delta) {
+  const p = db.produtos[i];
+  if (p.qtd + delta < 0) return alert('O estoque não pode ficar negativo.');
+  p.qtd += delta;
+  db.movEstoque.push({data: hojeISO(), produto: p.nome, tipo: delta > 0 ? 'entrada' : 'saida', qtd: Math.abs(delta), motivo: 'Ajuste rápido'});
+  saveDB(); renderEstoque();
+}
+
+function delProduto(i) {
+  if (confirm('Excluir este produto do estoque?')) { db.produtos.splice(i, 1); saveDB(); renderEstoque(); }
+}
+
+function addMovEstoque(e) {
+  e.preventDefault();
+  const i = Number(document.getElementById('mProd').value);
+  const tipo = document.getElementById('mTipo').value;
+  const qtd = Number(document.getElementById('mQtd').value);
+  const p = db.produtos[i];
+  if (!p) return;
+  if (tipo === 'saida' && qtd > p.qtd) return alert('Estoque insuficiente! Você só tem ' + p.qtd + ' unidade(s).');
+  p.qtd += (tipo === 'entrada' ? qtd : -qtd);
+  db.movEstoque.push({data: document.getElementById('mData').value, produto: p.nome, tipo, qtd, motivo: document.getElementById('mMotivo').value.trim()});
+  saveDB(); renderEstoque(); e.target.reset();
+  document.getElementById('mData').value = hojeISO();
+}
+
+function renderClientes() {
+  const q = (document.getElementById('buscaCli').value || '').toLowerCase();
+  document.getElementById('cliTotal').textContent = db.clientes.length;
+  const list = db.clientes.map((c, i) => ({c, i})).filter(x =>
+    !q || x.c.nome.toLowerCase().includes(q) || x.c.serv.toLowerCase().includes(q)
+  );
+  document.getElementById('tbClientes').innerHTML = list.map(({c, i}) => {
+    const num = c.whats.replace(/\D/g, '');
+    const linkW = num ? `https://wa.me/55${num}?text=${encodeURIComponent('Oi, ' + c.nome.split(' ')[0] + '! Tudo bem?')}` : '#';
+    return `<tr>
+      <td><b>${esc(c.nome)}</b></td>
+      <td>${esc(c.whats)}</td>
+      <td>${esc(c.serv)}</td>
+      <td>${esc(c.data)}</td>
+      <td style="white-space:nowrap">
+        ${num ? `<a href="${linkW}" target="_blank" style="text-decoration:none"><button type="button" class="sm">WhatsApp</button></a>` : ''}
+        <button class="sm danger" onclick="delCliente(${i})">✕</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5">Nenhum cliente cadastrado ainda.</td></tr>';
+}
+
+function addCliente(e) {
+  e.preventDefault();
+  db.clientes.push({
+    nome: document.getElementById('cNome').value.trim(),
+    whats: document.getElementById('cWhats').value.trim(),
+    serv: document.getElementById('cServ').value.trim(),
+    data: document.getElementById('cData').value
+  });
+  saveDB(); renderClientes(); e.target.reset();
+  document.getElementById('cData').value = hojeISO();
+}
+
+function delCliente(i) {
+  if (confirm('Remover este cliente?')) { db.clientes.splice(i, 1); saveDB(); renderClientes(); }
+}
+
+function renderAgenda() {
+  const ordenado = db.agenda.map((a, i) => ({a, i})).sort((x, y) => (x.a.data + x.a.inicio).localeCompare(y.a.data + y.a.inicio));
+  document.getElementById('tbAgenda').innerHTML = ordenado.map(({a, i}) => {
+    const num = (a.whats || '').replace(/\D/g, '');
+    const msgConf = `Oi, ${a.cliente.split(' ')[0]}! Confirmando seu horário (${a.serv}) dia ${a.data.split('-').reverse().join('/')} às ${a.inicio}, tá certo?`;
+    const linkW = num ? `https://wa.me/55${num}?text=${encodeURIComponent(msgConf)}` : '';
+    const badgeClass = a.status === 'Confirmado' ? 'ok' : (a.status === 'Faltou' ? 'low' : 'warn');
+    return `<tr>
+      <td>${esc(a.data)}</td>
+      <td><b>${esc(a.inicio)} – ${esc(a.fim)}</b></td>
+      <td>${esc(a.cliente)}</td>
+      <td>${esc(a.serv)}</td>
+      <td><span class="badge ${badgeClass}">${esc(a.status)}</span></td>
+      <td style="white-space:nowrap">
+        <button class="sm" onclick="statusAgenda(${i},'Confirmado')" title="Confirmar">✓</button>
+        <button class="sm navy" onclick="statusAgenda(${i},'Faltou')" title="Marcar falta">Faltou</button>
+        ${linkW ? `<a href="${linkW}" target="_blank" style="text-decoration:none"><button type="button" class="sm ghost">Confirmar Zap</button></a>` : ''}
+        <button class="sm danger" onclick="delAgenda(${i})">✕</button>
+      </td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="6">Nenhum horário agendado.</td></tr>';
+}
+
+function addAgenda(e) {
+  e.preventDefault();
+  const data = document.getElementById('aData').value;
+  const inicio = document.getElementById('aInicio').value;
+  const fim = document.getElementById('aFim').value;
+  if (fim <= inicio) return alert('O horário de término precisa ser depois do horário de início.');
+  const conflito = db.agenda.some(a => a.data === data && a.status !== 'Faltou' && (inicio < a.fim && fim > a.inicio));
+  if (conflito && !confirm('⚠️ Atenção: já existe um atendimento nesse intervalo de horário! Deseja marcar mesmo assim?')) return;
+  db.agenda.push({
+    data, inicio, fim,
+    cliente: document.getElementById('aCliente').value.trim(),
+    whats: document.getElementById('aWhats').value.trim(),
+    serv: document.getElementById('aServ').value.trim(),
+    status: 'Pendente'
+  });
+  saveDB(); renderAgenda(); e.target.reset();
+  document.getElementById('aData').value = hojeISO();
+}
+
+function statusAgenda(i, st) { db.agenda[i].status = st; saveDB(); renderAgenda(); }
+function delAgenda(i) { if (confirm('Excluir agendamento?')) { db.agenda.splice(i, 1); saveDB(); renderAgenda(); } }
+
+function renderFin() {
+  const ent = db.financeiro.filter(f => f.tipo === 'entrada').reduce((a, f) => a + f.valor, 0);
+  const sai = db.financeiro.filter(f => f.tipo === 'saida').reduce((a, f) => a + f.valor, 0);
+  document.getElementById('finEnt').textContent = brl(ent);
+  document.getElementById('finSai').textContent = brl(sai);
+  document.getElementById('finSaldo').textContent = brl(ent - sai);
+
+  document.getElementById('tbFin').innerHTML = db.financeiro.slice().reverse().map((f, revIdx) => {
+    const realIdx = db.financeiro.length - 1 - revIdx;
+    return `<tr>
+      <td>${esc(f.data)}</td>
+      <td>${esc(f.desc)}</td>
+      <td><span class="badge ${f.tipo==='entrada'?'ok':'low'}">${f.tipo==='entrada'?'+ Entrada':'− Saída'}</span></td>
+      <td><b>${brl(f.valor)}</b></td>
+      <td><button class="sm danger" onclick="delFin(${realIdx})">✕</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="5">Nenhum lançamento registrado.</td></tr>';
+}
+
+function addFin(e) {
+  e.preventDefault();
+  db.financeiro.push({
+    tipo: document.getElementById('fTipo').value,
+    valor: Number(document.getElementById('fValor').value),
+    desc: document.getElementById('fDesc').value.trim(),
+    data: document.getElementById('fData').value
+  });
+  saveDB(); renderFin(); e.target.reset();
+  document.getElementById('fData').value = hojeISO();
+}
+
+function delFin(i) { if (confirm('Excluir lançamento?')) { db.financeiro.splice(i, 1); saveDB(); renderFin(); } }
+
+function calcularPreco(e) {
+  e.preventDefault();
+  const nome = document.getElementById('prNome').value.trim();
+  const mat = Number(document.getElementById('prMat').value);
+  const tempo = Number(document.getElementById('prTempo').value);
+  const fixo = Number(document.getElementById('prFixo').value);
+  const cobrado = Number(document.getElementById('prCobrado').value);
+  const custoTotal = mat + tempo + fixo;
+  const lucro = cobrado - custoTotal;
+
+  const box = document.getElementById('resPreco');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div><strong>${esc(nome)}</strong></div>
+    <div style="margin:6px 0">Custo total (material + tempo + fixos): <b>${brl(custoTotal)}</b></div>
+    <div>Seu lucro por venda/atendimento: <b style="color:${lucro>=0?'#14e0c8':'#fca5a5'}">${brl(lucro)}</b></div>
+    <div style="font-size:13px;margin-top:6px;color:#cfe8e4">${lucro <= 0 ? '⚠️ Atenção: você está pagando para trabalhar! Aumente este preço.' : '✅ Preço calculado com lucro real.'}</div>
+  `;
+  db.precos.push({nome, custo: custoTotal, cobrado, lucro});
+  saveDB(); renderPrecos();
+}
+
+function renderPrecos() {
+  document.getElementById('tbPrecos').innerHTML = db.precos.map((p, i) => `
+    <tr>
+      <td><b>${esc(p.nome)}</b></td>
+      <td>${brl(p.custo)}</td>
+      <td>${brl(p.cobrado)}</td>
+      <td><span class="badge ${p.lucro>0?'ok':'low'}">${brl(p.lucro)}</span></td>
+      <td><button class="sm danger" onclick="delPreco(${i})">✕</button></td>
+    </tr>
+  `).join('') || '<tr><td colspan="5">Calcule acima os 3 serviços/produtos que você mais vende.</td></tr>';
+}
+
+function delPreco(i) { db.precos.splice(i, 1); saveDB(); renderPrecos(); }
+
+const ITENS_ROTINA = [
+  '1. Olhar a agenda de amanhã e confirmar os atendimentos no WhatsApp',
+  '2. Anotar o dinheiro do dia (tudo o que entrou e saiu)',
+  '3. Conferir o estoque e ver se algum item chegou no mínimo',
+  '4. Responder as mensagens de clientes que ficaram para trás'
+];
+
+function renderRotina() {
+  document.getElementById('listaRotina').innerHTML = ITENS_ROTINA.map((txt, i) => `
+    <label class="check-item ${db.rotina[i] ? 'done' : ''}">
+      <input type="checkbox" ${db.rotina[i] ? 'checked' : ''} onchange="toggleRotina(${i}, this.checked)">
+      <span>${esc(txt)}</span>
+    </label>
+  `).join('');
+
+  ['pl1','pl2','pl3','pl4','pl5'].forEach(k => {
+    document.getElementById(k).value = (db.plano30 && db.plano30[k]) || '';
+  });
+}
+
+function toggleRotina(i, val) { db.rotina[i] = val; saveDB(); renderRotina(); }
+function resetarRotinaDia() { db.rotina = [false, false, false, false]; saveDB(); renderRotina(); }
+
+function salvarPlano30(e) {
+  e.preventDefault();
+  db.plano30 = {
+    pl1: document.getElementById('pl1').value,
+    pl2: document.getElementById('pl2').value,
+    pl3: document.getElementById('pl3').value,
+    pl4: document.getElementById('pl4').value,
+    pl5: document.getElementById('pl5').value
+  };
+  saveDB();
+  document.getElementById('msgPlano').textContent = '✅ Plano dos próximos 30 dias salvo neste aparelho!';
+}
+
+function downloadFile(filename, content, type) {
+  const blob = new Blob([content], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function exportCSVEstoque() {
+  const rows = [['Produto','Categoria','Quantidade','Minimo','Custo','Venda']];
+  db.produtos.forEach(p => rows.push([p.nome, p.cat, p.qtd, p.min, p.custo, p.venda]));
+  downloadFile('estoque-carlamitertech.csv', '\ufeff' + rows.map(r => r.join(';')).join('\n'), 'text/csv;charset=utf-8');
+}
+
+function exportCSVClientes() {
+  const rows = [['Nome','WhatsApp','Servico/Compra','Ultima Data']];
+  db.clientes.forEach(c => rows.push([c.nome, c.whats, c.serv, c.data]));
+  downloadFile('clientes-carlamitertech.csv', '\ufeff' + rows.map(r => r.join(';')).join('\n'), 'text/csv;charset=utf-8');
+}
+
+function exportCSVFin() {
+  const rows = [['Data','Descricao','Tipo','Valor']];
+  db.financeiro.forEach(f => rows.push([f.data, f.desc, f.tipo, f.valor]));
+  downloadFile('financeiro-carlamitertech.csv', '\ufeff' + rows.map(r => r.join(';')).join('\n'), 'text/csv;charset=utf-8');
+}
+
+function exportarBackupJSON() {
+  downloadFile('backup-meu-negocio-' + hojeISO() + '.json', JSON.stringify(db, null, 2), 'application/json');
+}
+
+function importarBackupJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (!parsed.produtos) throw new Error('Arquivo inválido');
+      db = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DB)), parsed);
+      saveDB(); initAll();
+      alert('✅ Backup restaurado com sucesso!');
+    } catch (err) {
+      alert('❌ Não foi possível ler este arquivo de backup.');
+    }
+  };
+  reader.readAsText(file);
+}
+
+function baixarArquivoApp() {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  downloadFile('app-organize-seu-negocio-carlamitertech.html', html, 'text/html;charset=utf-8');
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function instalarPWA() {
+  const msg = document.getElementById('msgInstalar');
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+    return;
+  }
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  msg.textContent = isIOS
+    ? '📲 No iPhone/iPad: toque no botão Compartilhar (quadrado com seta para cima) e escolha "Adicionar à Tela de Início".'
+    : '📲 No celular (Chrome): toque nos 3 pontinhos no canto superior direito e escolha "Instalar aplicativo" ou "Adicionar à tela inicial". Você também pode clicar em "Baixar App (.html)" para salvar o arquivo direto no aparelho.';
+}
+
+function limparTudo() {
+  if (confirm('Tem certeza que deseja zerar todos os dados para começar o seu negócio do zero?')) {
+    db = {produtos:[], movEstoque:[], clientes:[], agenda:[], financeiro:[], precos:[], rotina:[false,false,false,false], plano30:{pl1:'',pl2:'',pl3:'',pl4:'',pl5:''}};
+    saveDB(); initAll();
+  }
+}
+
+function restaurarExemplos() {
+  if (confirm('Restaurar os dados de exemplo do curso?')) {
+    db = JSON.parse(JSON.stringify(DEFAULT_DB));
+    saveDB(); initAll();
+  }
+}
+
+function initAll() {
+  ['mData','cData','aData','fData'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.value) el.value = hojeISO();
+  });
+  renderEstoque();
+  renderClientes();
+  renderAgenda();
+  renderFin();
+  renderPrecos();
+  renderRotina();
+}
+
+initAll();
 </script>
 </body>
 </html>
