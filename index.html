@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organize Seu Negócio em 7 Dias — Carlamitertech</title>
+
+<meta name="theme-color" content="#0a1930">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+:root{--navy:#0a1930;--teal:#14e0c8;--bg:#f4f7f9;--card:#fff;--text:#12233a;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:24px 20px;text-align:center}
+header .brand{font-size:12px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+header h1{margin:8px 0;font-size:26px}header h1 span{color:var(--teal)}
+header p{color:#cfe8e4;max-width:640px;margin:8px auto}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 1px 4px rgba(10,25,48,.08)}
+.price{font-size:22px;font-weight:bold}.price s{color:#94a3b8;font-size:16px}.price b{color:#0a1930}
+.btn{display:inline-block;background:var(--teal);color:#06231f;font-weight:bold;border:none;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer;text-decoration:none;margin:6px 6px 0 0}
+.btn.navy{background:var(--navy);color:#fff}.btn.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+nav.lesson-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+nav.lesson-nav a{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-decoration:none;color:var(--text);font-weight:bold}
+nav.lesson-nav a small{display:block;color:var(--muted);font-weight:normal}
+.progress{height:18px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:var(--teal);width:0%}
+video{width:100%;max-width:420px;display:block;margin:12px auto;border-radius:12px;background:#000}
+.lesson h2{color:var(--navy)}.lesson h3{margin-top:20px}
+.lesson h4{color:var(--navy);margin:22px 0 6px}
+.fala{background:#f0fdfa;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 10px 10px 0}
+.tela{background:#eef2ff;border-radius:10px;padding:10px 14px;font-size:14px}
+.done-box{background:#f0fdfa;border:2px solid var(--teal);border-radius:10px;padding:12px;margin-top:16px;font-size:17px}
+.done-box input{width:20px;height:20px;vertical-align:middle}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0;font-size:14px}
+input,select,textarea,button{font-size:15px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%}
+button{background:var(--teal);border:none;font-weight:bold;cursor:pointer;color:#06231f}
+button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;color:#fff}
+@media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+</style>
+</head>
+<body id="topo">
+<header>
+<div class="brand">Carlamitertech • Tecnologia, Sistemas e Inovação</div>
+<h1>Organize Seu Negócio <span>em 7 Dias</span></h1>
+<p>Chega de cliente no papel, agenda na cabeça e dinheiro misturado. Em 7 dias, você sai da bagunça e passa a ter clientes, agenda, financeiro, estoque, preço e rotina organizados em um só lugar.</p>
+<p style="color:#fff">Para donos de pequenos negócios: barbearia, salão, estética, clínica, delivery, lanchonete, loja, petshop, oficina e prestadores de serviço. Não precisa saber tecnologia.</p>
+</header>
+<div class="wrap">
+<div class="card">
+<p class="price">De <s>R$ 47,00</s> por <b>R$ 27,00</b> no lançamento</p>
+<p>✅ 7 aulas em vídeo, 1 por dia &nbsp; ✅ Roteiro completo de cada aula &nbsp; ✅ Checklist e tarefa do dia &nbsp; ✅ 7 dias de garantia</p>
+<p><button id="installBtn" class="btn no-print" style="display:none">📲 Instalar o app do curso</button></p>
+<p style="font-size:13px;color:#64748b">Funciona offline: depois da primeira visita, as aulas, a apostila e o controle de estoque abrem mesmo sem internet.</p>
+<h3>Seu progresso</h3>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText">0 de 7 aulas concluídas</p>
+</div>
+
+<div class="card">
+<h2>🎁 Brinde: a apostila do curso</h2>
+<p>Baixe e imprima a apostila com o resumo das 7 aulas, os checklists, as tarefas, os 3 números da semana e o modelo do plano de 30 dias.</p>
+<a class="btn" href="apostila.html">📄 Abrir a apostila (brinde)</a>
+<a class="btn navy" href="estoque.html">📦 Abrir o controle de estoque (prática)</a>
+</div>
+
+<div class="card">
+<h2>As 7 aulas</h2>
+<nav class="lesson-nav"><a href="#aula1">Aula 1 — Seus clientes em um só lugar<small>Chega de cliente perdido no papel • 10 minutos</small></a><a href="#aula2">Aula 2 — Sua agenda sem conflito<small>Nunca mais marque 2 clientes no mesmo horário • 10 minutos</small></a><a href="#aula3">Aula 3 — Seu dinheiro separado e visível<small>Você lucrou ou só trabalhou muito esse mês? • 12 minutos</small></a><a href="#aula4">Aula 4 — Seu estoque sem surpresa<small>Não venda o que você não tem • 10 minutos</small></a><a href="#aula5">Aula 5 — Seu preço certo<small>Pare de cobrar no achismo • 12 minutos</small></a><a href="#aula6">Aula 6 — Sua rotina da semana<small>Uma rotina que cabe na sua semana de verdade • 10 minutos</small></a><a href="#aula7">Aula 7 — Revisão e plano dos próximos 30 dias<small>Agora mantém — seu plano dos próximos 30 dias • 10 minutos</small></a></nav>
+</div>
+
+
+<article class="card lesson" id="aula1">
+<h2>Aula 1 — Seus clientes em um só lugar</h2>
+<p><strong>Chega de cliente perdido no papel</strong> • Duração da aula completa: 10 minutos</p>
+<video src="videos/aula1.mp4" controls preload="metadata" playsinline></video>
+<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
+<p>**Título:** Chega de cliente perdido no papel</p>
+<h4>Abertura (0:00–0:30)</h4>
+<p class="fala">Oi, eu sou a Carla, da Carlamitertech. Bem-vinda ao primeiro dia do curso Organize Seu Negócio em 7 Dias. Hoje a gente vai resolver uma coisa simples, mas que muda tudo: colocar os seus clientes em um só lugar. Em dez minutos, você sai daqui com a sua lista pronta para começar.</p>
+<p class="tela"><strong>Na tela:</strong> Dia 1 — Seus clientes em um só lugar</p>
+<h4>O problema (0:30–2:30)</h4>
+<p class="fala">Me diz se isso já aconteceu com você. Um cliente te chama no WhatsApp, você atende, ele some, e depois você não lembra nem o nome dele, nem o que ele comprou, nem quando foi a última vez. Aí, quando você quer mandar uma promoção, ou lembrar ele de voltar, você não tem para quem mandar. Isso acontece porque o cliente está espalhado: um pouco na cabeça, um pouco no caderno, um pouco no WhatsApp, um pouco no papel do balcão. E quando a informação está espalhada, ela se perde. E cliente perdido é venda perdida. Não é falta de esforço. É falta de um lugar só para guardar. Hoje a gente cria esse lugar.</p>
+<p class="tela"><strong>Na tela:</strong> caderno bagunçado, vários papéis, celular com conversas — depois, uma lista limpa.</p>
+<h4>Passo a passo (2:30–8:00)</h4>
+<p class="fala">Pega um caderno, uma planilha no celular, ou abre o sistema que eu vou te mostrar. O que importa é ser um lugar só. Para cada cliente, anota só quatro coisas. Primeiro: nome. Segundo: telefone com WhatsApp. Terceiro: o que ele comprou ou qual serviço fez. Quarto: quando foi a última vez. Não precisa anotar a vida do cliente. Só isso já basta para você lembrar dele, mandar uma mensagem e trazer ele de volta. Começa pelos últimos vinte clientes. Não tenta lembrar de todo mundo de uma vez. Pega as últimas conversas do WhatsApp, pega os últimos papéis do balcão, e anota esses vinte. Vinte já é o suficiente para o primeiro dia. Olha um exemplo comigo. Ana Souza, WhatsApp 31 98765-1010, corte de cabelo, dia 5 de dezembro. Carlos Mendes, WhatsApp 31 98765-2020, barba completa, dia 6 de dezembro. Mariana Lima, WhatsApp 31 98765-3030, corte e barba, dia 8 de dezembro. Pronto. Três clientes, quatro informações cada um. Simples assim. E guarda essa lista sempre no mesmo lugar. Se for no caderno, é sempre esse caderno. Se for no celular, é sempre esse arquivo. O segredo não é a ferramenta. É não trocar de lugar toda semana.</p>
+<p class="tela"><strong>Na tela:</strong> a lista sendo preenchida, linha por linha, com os 3 exemplos acima.</p>
+<h4>Tarefa do dia (8:00–9:00)</h4>
+<p class="fala">A sua tarefa de hoje é: cadastrar vinte clientes. Nome e WhatsApp. Se conseguir anotar o que comprou e quando foi, melhor ainda. Mas o mínimo é nome e WhatsApp. Reserva trinta minutos hoje, sem interrupção, e faz isso. Amanhã a gente usa essa lista.</p>
+<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 1: cadastrar 20 clientes — nome e WhatsApp</p>
+<h4>Fechamento (9:00–10:00)</h4>
+<p class="fala">Marca no checklist: listei meus últimos vinte clientes, anotei nome e WhatsApp, e sei onde essa lista fica guardada. Se você fez isso, o dia 1 está completo. Amanhã a gente organiza a agenda, e você nunca mais vai marcar dois clientes no mesmo horário. Te vejo na aula 2.</p>
+<p class="tela"><strong>Na tela:</strong> checklist do Dia 1 marcado.</p>
+<p>---</p>
+<div class="done-box"><label><input type="checkbox" class="done" data-aula="1"> Marcar aula como concluída</label></div>
+<p><a href="#topo">↑ Voltar ao início</a></p>
+</article>
+
+<article class="card lesson" id="aula2">
+<h2>Aula 2 — Sua agenda sem conflito</h2>
+<p><strong>Nunca mais marque 2 clientes no mesmo horário</strong> • Duração da aula completa: 10 minutos</p>
+<video src="videos/aula2.mp4" controls preload="metadata" playsinline></video>
+<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
+<p>**Título:** Nunca mais marque 2 clientes no mesmo horário</p>
+<h4>Abertura (0:00–0:30)</h4>
+<p class="fala">Oi, bem-vinda ao dia 2. Ontem você organizou os clientes. Hoje a gente organiza a agenda. No fim desta aula, a sua semana vai estar escrita, sem conflito, e com os próximos atendimentos confirmados.</p>
+<p class="tela"><strong>Na tela:</strong> Dia 2 — Sua agenda sem conflito</p>
+<h4>O problema (0:30–2:30)</h4>
+<p class="fala">A agenda bagunça por três erros bem comuns. Primeiro: marcar sem anotar, confiando na memória. Segundo: não confirmar com o cliente no dia anterior. Terceiro: não anotar o horário que o atendimento termina — aí você marca um em cima do outro. E quando isso acontece, o que acontece? Você atrasa, o cliente espera, o próximo cliente fica bravo, e o seu dia vira uma correria. Não é falta de cliente. É falta de agenda escrita.</p>
+<p class="tela"><strong>Na tela:</strong> dois nomes no mesmo horário, um cliente esperando.</p>
+<h4>Passo a passo (2:30–8:00)</h4>
+<p class="fala">Pega a sua agenda — pode ser o caderno, o celular ou o sistema. Escreve a semana inteira, de segunda a sábado, com os horários que você atende. Por exemplo: segunda das 9 às 18, terça das 9 às 18, e assim por diante. Agora escreve os atendimentos que já estão marcados, com nome, horário de início e horário de fim. Se um corte dura uma hora, marca das 9 às 10, não só "9 horas". O horário de fim é o que evita o conflito. Deixa um espaço entre um atendimento e outro. Dez ou quinze minutos para limpar, organizar e respirar. Quem marca colado, atrasa o dia inteiro. E o passo mais importante: no dia anterior, confirma. Manda uma mensagem simples no WhatsApp: "Oi, Ana! Confirmando seu horário amanhã às 9 horas, tá certo?" Pronto. Quem confirma, aparece. Quem não confirma, você liga ou passa o horário para outra pessoa. Se o cliente faltar, não some com o horário. Anota "faltou" na agenda. Depois de duas faltas, você passa a pedir confirmação ou sinal. Você não precisa brigar com o cliente. Só precisa proteger a sua agenda.</p>
+<p class="tela"><strong>Na tela:</strong> agenda da semana sendo preenchida, com início, fim e intervalo; depois, a mensagem de confirmação no WhatsApp.</p>
+<h4>Tarefa do dia (8:00–9:00)</h4>
+<p class="fala">A sua tarefa de hoje é: montar a agenda da próxima semana e confirmar os três próximos atendimentos no WhatsApp. Só isso. Dez minutos para escrever a semana, cinco minutos para mandar as mensagens.</p>
+<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 2: montar a agenda da semana e confirmar os 3 próximos atendimentos</p>
+<h4>Fechamento (9:00–10:00)</h4>
+<p class="fala">Marca no checklist: minha agenda da semana está escrita, confirmei os próximos atendimentos, e sei o que fazer se o cliente faltar. Dia 2 completo. Amanhã a gente fala de dinheiro — e você vai descobrir se lucrou ou só trabalhou muito esse mês. Te vejo na aula 3.</p>
+<p class="tela"><strong>Na tela:</strong> checklist do Dia 2 marcado.</p>
+<p>---</p>
+<div class="done-box"><label><input type="checkbox" class="done" data-aula="2"> Marcar aula como concluída</label></div>
+<p><a href="#topo">↑ Voltar ao início</a></p>
+</article>
+
+<article class="card lesson" id="aula3">
+<h2>Aula 3 — Seu dinheiro separado e visível</h2>
+<p><strong>Você lucrou ou só trabalhou muito esse mês?</strong> • Duração da aula completa: 12 minutos</p>
+<video src="videos/aula3.mp4" controls preload="metadata" playsinline></video>
+<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
+<p>**Título:** Você lucrou ou só trabalhou muito esse mês?</p>
+<h4>Abertura (0:00–0:30)</h4>
+<p class="fala">Oi, bem-vinda ao dia 3. Hoje é o dia que mais muda a cabeça de quem faz este curso. A gente vai separar o dinheiro da empresa do dinheiro de casa, e descobrir o seu saldo de verdade.</p>
+<p class="tela"><strong>Na tela:</strong> Dia 3 — Seu dinheiro separado e visível</p>
+<h4>O problema (0:30–3:00)</h4>
+<p class="fala">Me diz uma coisa, com sinceridade: no fim do mês, você sabe quanto lucrou? Ou só sabe que trabalhou muito, atendeu muita gente, e o dinheiro sumiu? Isso acontece quando o dinheiro da empresa e o dinheiro de casa ficam no mesmo lugar. Você recebe do cliente, paga o mercado, compra material, paga uma conta de casa, e no fim não sabe o que foi lucro e o que foi gasto. Não precisa de contador para resolver isso. Precisa de uma anotação simples, todo dia, em cinco minutos.</p>
+<p class="tela"><strong>Na tela:</strong> notas e moedas misturadas; depois, duas colunas: "Empresa" e "Casa".</p>
+<h4>Passo a passo (3:00–9:30)</h4>
+<p class="fala">Todo dia, anota duas coisas. Primeiro: o que entrou. Segundo: o que saiu. Só isso. O que entrou hoje? Por exemplo: corte de cabelo, 89 e 90. Barba completa, 149 e 90. Anota a data, o que foi, e o valor. O que saiu hoje? Material, 60 reais. Anota a data, o que foi, e o valor. No fim do dia, faz uma conta só: o que entrou menos o que saiu. Se entrou 239 e 80 e saiu 60, o saldo do dia é 179 e 80. Pronto. Você não precisa de fórmula. Só de uma subtração por dia. E separa o dinheiro. O dinheiro da empresa fica na conta ou na carteira da empresa. O que é seu, você tira como se fosse o seu salário — um valor fixo por semana ou por mês. Não tira um pouquinho todo dia, porque aí você nunca sabe quanto tirou. E guarda uma parte para repor material. Toda semana, olha o saldo e separa o que precisa para comprar material na próxima semana. Quem não separa, fica sem material no meio da semana e perde atendimento.</p>
+<p class="tela"><strong>Na tela:</strong> tabela simples com data, descrição, entrada, saída e saldo; exemplo com os valores acima.</p>
+<h4>Tarefa do dia (9:30–10:30)</h4>
+<p class="fala">A sua tarefa de hoje é: anotar todas as entradas e saídas do dia, e separar o dinheiro da empresa do dinheiro de casa. Nem que seja com dois envelopes, um escrito "Empresa" e outro escrito "Casa". Começa hoje.</p>
+<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 3: anotar entradas e saídas do dia e separar o dinheiro</p>
+<h4>Fechamento (10:30–12:00)</h4>
+<p class="fala">Marca no checklist: anotei o que entrou hoje, anotei o que saiu hoje, e sei o meu saldo do dia. Se você fez isso, o dia 3 está completo. E a partir de hoje, todo dia, cinco minutos. Amanhã a gente organiza o estoque, para você nunca mais vender o que não tem. Te vejo na aula 4.</p>
+<p class="tela"><strong>Na tela:</strong> checklist do Dia 3 marcado.</p>
+<p>---</p>
+<div class="done-box"><label><input type="checkbox" class="done" data-aula="3"> Marcar aula como concluída</label></div>
+<p><a href="#topo">↑ Voltar ao início</a></p>
+</article>
+
+<article class="card lesson" id="aula4">
+<h2>Aula 4 — Seu estoque sem surpresa</h2>
+<p><strong>Não venda o que você não tem</strong> • Duração da aula completa: 10 minutos</p>
+<video src="videos/aula4.mp4" controls preload="metadata" playsinline></video>
+<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
+<p>**Título:** Não venda o que você não tem</p>
+<h4>Abertura (0:00–0:30)</h4>
+<p class="fala">Oi, bem-vinda ao dia 4. Hoje a gente organiza o estoque — ou, se você trabalha com serviço, os materiais que você usa para atender. No fim desta aula, você vai saber o que tem, quanto tem, e o que precisa comprar.</p>
+<p class="tela"><strong>Na tela:</strong> Dia 4 — Seu estoque sem surpresa</p>
+<h4>O problema (0:30–2:30)</h4>
+<p class="fala">Já aconteceu de você vender um produto, ou marcar um atendimento, e na hora descobrir que não tinha o material? Ou de comprar material que já tinha, e deixar dinheiro parado na prateleira? Isso acontece quando você não sabe o que tem. E quando você não sabe o que tem, você compra errado: compra o que não precisa, e falta o que precisa.</p>
+<p class="tela"><strong>Na tela:</strong> prateleira vazia de um lado, produto repetido do outro.</p>
+<h4>Passo a passo (2:30–8:00)</h4>
+<p class="fala">Faz uma lista simples. Para cada produto ou material, anota quatro coisas: o nome, a quantidade que você tem hoje, o preço de custo e o preço de venda. Começa pelos dez que você mais usa. Se você tem salão, são os dez produtos que mais usa no atendimento. Se tem loja, são os dez produtos que mais vende. Se tem delivery, são os dez ingredientes que mais usa. Dez já basta para o primeiro dia. Agora marca o ponto de compra: qual é a quantidade mínima para você comprar de novo? Por exemplo: quando a tinta chegar em duas unidades, é hora de comprar. Quando o shampoo chegar na metade, é hora de comprar. Não espera acabar para comprar. Quem espera acabar, perde venda. E toda vez que usar ou vender, dá baixa na lista. Vendeu um, tira um. Usou um, tira um. É só isso. Cinco segundos por vez, e a lista fica sempre certa.</p>
+<p class="tela"><strong>Na tela:</strong> lista com produto, quantidade, custo e venda; exemplo com 10 itens; marcação do ponto de compra.</p>
+<h4>Tarefa do dia (8:00–9:00)</h4>
+<p class="fala">A sua tarefa de hoje é: listar os dez produtos ou materiais que mais usa, com a quantidade que tem hoje. E marcar, em cada um, quando você precisa comprar de novo.</p>
+<p class="tela"><strong>Na tela:</strong> Tarefa do Dia 4: listar os 10 itens principais e a quantidade de cada um</p>
+<h4>Fechamento (9:00–10:00)</h4>
+<p class="fala">Marca no checklist: listei meus dez itens principais, sei a quantidade de cada um, e sei o que preciso comprar esta semana. Dia 4 completo. Amanhã a gente fala de preço — e você vai parar de cobrar no achismo. Te vejo na aula 5.</p>
+<p class="tela"><strong>Na tela:</strong> checklist do Dia 4 marcado.</p>
+<p>---</p>
+<div class="done-box"><label><input type="checkbox" class="done" data-aula="4"> Marcar aula como concluída</label></div>
+<p><a href="#topo">↑ Voltar ao início</a></p>
+</article>
+
+<article class="card lesson" id="aula5">
+<h2>Aula 5 — Seu preço certo</h2>
+<p><strong>Pare de cobrar no achismo</strong> • Duração da aula completa: 12 minutos</p>
+<video src="videos/aula5.mp4" controls preload="metadata" playsinline></video>
+<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
+<p>**Título:** Pare de cobrar no achismo</p>
+<h4>Abertura (0:00–0:30)</h4>
+<p class="fala">Oi, bem-vinda ao dia 5. Hoje a gente acerta o preço. No fim desta aula, você vai saber quanto custa cada serviço ou produto que você vende — e vai parar de cobrar no achismo.</p>
+<p class="tela"><strong>Na tela:</strong> Dia 5 — Seu preço certo</p>
+<h4>O problema (0:30–3:00)</h4>
+<p class="fala">Muita gente cobra barato demais e acha que está ganhando cliente. Mas cobrar barato demais cansa, não paga as contas, e no fim do mês você trabalhou muito e não sobrou nada. E o contrário também acontece: cobrar sem saber por quê, e ficar com medo de aumentar o preço e perder cliente. Nos dois casos, o problema é o mesmo: o preço foi chutado, não foi calculado.</p>
+<p class="tela"><strong>Na tela:</strong> "Preço baixo demais = trabalho sem lucro" / "Preço sem conta = medo de aumentar"</p>
+<h4>Passo a passo (3:00–9:30)</h4>
+<p class="fala">A conta do preço tem três partes. Primeira: material. Quanto de material você gasta para fazer aquele serviço ou produto? Segunda: o seu tempo. Quanto vale a sua hora de trabalho? Terceira: os custos do mês — aluguel, luz, internet, material de limpeza — divididos pelos atendimentos do mês. Vamos fazer juntos, com um exemplo. Um corte de cabelo. Material: 10 reais. Seu tempo: uma hora, 40 reais. Custos do mês divididos: 10 reais. Total: 60 reais. Se você cobra 89 e 90, você lucra 29 e 90 por corte. Agora você sabe. Não é achismo. É conta. Faz essa conta para os três serviços ou produtos que você mais vende. Não precisa fazer para tudo hoje. Só os três principais. E quando aumentar o preço? Quando a conta mostrar que você está perdendo, ou quando você melhorar o serviço. Aumenta com calma, avisa o cliente antes, e explica o que melhorou. Quem entende o valor
