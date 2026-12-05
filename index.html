@@ -34,4 +34,66 @@ video{width:100%;max-width:420px;display:block;margin:12px auto;border-radius:12
 .tela{background:#eef2ff;border-radius:10px;padding:10px 14px;font-size:14px}
 .done-box{background:#f0fdfa;border:2px solid var(--teal);border-radius:10px;padding:12px;margin-top:16px;font-size:17px}
 .done-box input{width:20px;height:20px;vertical-align:middle}
-footer{text-align:center
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0;font-size:14px}
+input,select,textarea,button{font-size:15px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%}
+button{background:var(--teal);border:none;font-weight:bold;cursor:pointer;color:#06231f}
+button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;color:#fff}
+@media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{width:auto;background:#fff;border:2px solid var(--navy)}
+.tabs button.active{background:var(--navy);color:#fff}
+#estoque section{display:none}#estoque section.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px}.stat b{font-size:22px;color:var(--teal);display:block}
+.low{background:#fef2f2;border:2px solid #e5484d}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#e0f2fe}
+.badge.low{background:#fee2e2;color:#991b1b}
+#estoque form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#estoque form .full{grid-column:1/-1}
+@media(max-width:640px){#estoque form{grid-template-columns:1fr}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto}
+.topnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.topnav a{background:#fff;color:#0a1930;border-radius:10px;padding:10px 16px;font-weight:bold;text-decoration:none}
+@media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+@media print{
+  body.print-apostila *{visibility:hidden!important}
+  body.print-apostila #apostila, body.print-apostila #apostila *{visibility:visible!important}
+  body.print-apostila #apostila{position:absolute;top:0;left:0;width:100%}
+}
+</style>
+</head>
+<body id="topo">
+<header>
+<div class="brand">Carlamitertech • Tecnologia, Sistemas e Inovação</div>
+<h1>Organize Seu Negócio <span>em 7 Dias</span></h1>
+<p>Chega de cliente no papel, agenda na cabeça e dinheiro misturado. Em 7 dias, você sai da bagunça e passa a ter clientes, agenda, financeiro, estoque, preço e rotina organizados em um só lugar.</p>
+<p style="color:#fff">Para donos de pequenos negócios: barbearia, salão, estética, clínica, delivery, lanchonete, loja, petshop, oficina e prestadores de serviço. Não precisa saber tecnologia.</p>
+<nav class="topnav no-print">
+<a href="#aulas">📚 As 7 aulas</a>
+<a href="#apostila">📄 Apostila (brinde)</a>
+<a href="#estoque">📦 Controle de estoque</a>
+</nav>
+</header>
+<div class="wrap">
+<div class="card">
+<p class="price">De <s>R$ 47,00</s> por <b>R$ 27,00</b> no lançamento</p>
+<p>✅ 7 aulas em vídeo, 1 por dia &nbsp; ✅ Roteiro completo de cada aula &nbsp; ✅ Checklist e tarefa do dia &nbsp; ✅ Apostila brinde &nbsp; ✅ App de controle de estoque &nbsp; ✅ 7 dias de garantia</p>
+<p><button id="installBtn" class="btn no-print" style="display:none">📲 Instalar o app do curso</button></p>
+<p style="font-size:13px;color:#64748b">Tudo neste arquivo: as 7 aulas, a apostila e o controle de estoque. Funciona offline depois da primeira visita.</p>
+<h3>Seu progresso</h3>
+<div class="progress"><div id="bar"></div></div>
+<p id="progressText">0 de 7 aulas concluídas</p>
+</div>
+
+<div class="card" id="aulas">
+<h2>As 7 aulas</h2>
+<nav class="lesson-nav"><a href="#aula1">Aula 1 — Seus clientes em um só lugar<small>Chega de cliente perdido no papel • 10 minutos</small></a><a href="#aula2">Aula 2 — Sua agenda sem conflito<small>Nunca mais marque 2 clientes no mesmo horário • 10 minutos</small></a><a href="#aula3">Aula 3 — Seu dinheiro separado e visível<small>Você lucrou ou só trabalhou muito esse mês? • 12 minutos</small></a><a href="#aula4">Aula 4 — Seu estoque sem surpresa<small>Não venda o que você não tem • 10 minutos</small></a><a href="#aula5">Aula 5 — Seu preço certo<small>Pare de cobrar no achismo • 12 minutos</small></a><a href="#aula6">Aula 6 — Sua rotina da semana<small>Uma rotina que cabe na sua semana de verdade • 10 minutos</small></a><a href="#aula7">Aula 7 — Revisão e plano dos próximos 30 dias<small>Agora mantém — seu plano dos próximos 30 dias • 10 minutos</small></a></nav>
+<p style="font-size:13px;color:#64748b">São 7 aulas, de 1 a 7. Se só apareceram 5 no seu aparelho, role a página até o fim ou recarregue — as aulas 6 e 7 estão logo abaixo da 5.</p>
+</div>
+
+<article class="card lesson" id="aula1">
+<h2>Aula 1 — Seus clientes em um só lugar</h2>
+<p><strong>Chega de cliente perdido no papel</strong> • Duração da aula completa: 10 minutos</p>
+<video src="videos/aula1.mp4" controls preload="metadata" playsinline></video>
+<p style="font-size:13px;color:#64748b;text-align:center">Vídeo-resumo da aula (10 segundos, narração calma em off). O roteiro completo da aula, fala por fala, está logo abaixo.</p>
+<p>**Título:** Chega de cliente perdido no papel</p>
