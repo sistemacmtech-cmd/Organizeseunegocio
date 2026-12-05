@@ -21,7 +21,7 @@ header p{color:#cfe8e4;max-width:640px;margin:8px auto}
 .wrap{max-width:920px;margin:0 auto;padding:16px}
 .card{background:var(--card);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 1px 4px rgba(10,25,48,.08)}
 .price{font-size:22px;font-weight:bold}.price s{color:#94a3b8;font-size:16px}.price b{color:#0a1930}
-.btn{display:inline-block;background:var(--teal);color:#06231f;font-weight:bold;border:none;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer;text-decoration:none;margin:6px 6px 0 0}
+.btn{display:inline-block;background:var(--teal);color:#06231f;font-weight:bold;border:none;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer;text-decoration:none;margin:6px 6px 0 0;width:auto}
 .btn.navy{background:var(--navy);color:#fff}.btn.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}
 nav.lesson-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
 nav.lesson-nav a{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-decoration:none;color:var(--text);font-weight:bold}
@@ -47,6 +47,8 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{width:auto;background:#fff;border:2px solid var(--navy)}
 .tabs button.active{background:var(--navy);color:#fff}
+#estoque-box{display:none}
+#estoque-box.aberto{display:block}
 #estoque section{display:none}#estoque section.active{display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px}.stat b{font-size:22px;color:var(--teal);display:block}
@@ -54,26 +56,11 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 .badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#e0f2fe;color:#0369a1}
 .badge.low{background:#fee2e2;color:#991b1b}
 .badge.ok{background:#dcfce7;color:#166534}
-.badge.warn{background:#fef3c7;color:#92400e}
 #estoque form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}#estoque form .full{grid-column:1/-1}
 @media(max-width:640px){#estoque form{grid-template-columns:1fr}}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button,.actions a.btn{width:auto}
 .topnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
 .topnav a{background:#fff;color:#0a1930;border-radius:10px;padding:10px 16px;font-weight:bold;text-decoration:none}
-
-.app-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0;border-bottom:2px solid #e2e8f0;padding-bottom:10px}
-.app-subtabs button{width:auto;padding:8px 13px;font-size:14px;background:#f8fafc;color:var(--navy);border:1px solid #cbd5e1}
-.app-subtabs button.active{background:var(--teal);color:#06231f;border-color:var(--teal)}
-.app-painel{display:none}.app-painel.active{display:block}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.grid-2 .full{grid-column:1/-1}
-@media(max-width:640px){.grid-2{grid-template-columns:1fr}}
-.table-wrap{overflow-x:auto}
-.calc-box{background:#0a1930;color:#fff;padding:14px;border-radius:10px;margin:12px 0}
-.calc-box b{color:#14e0c8;font-size:19px}
-.rotina-row{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid #e2e8f0}
-.rotina-row input{width:20px;height:20px;flex-shrink:0}
-.rotina-row.feito span{text-decoration:line-through;color:var(--muted)}
 .legal-box{display:none;background:#f8fafc;border:2px solid var(--navy);border-radius:12px;padding:18px;margin-top:14px}
 .legal-box.open{display:block}
 .legal-box h3{color:var(--navy);margin-top:16px;margin-bottom:6px}
@@ -96,15 +83,18 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <nav class="topnav no-print">
 <a href="#aulas">📚 As 7 aulas</a>
 <a href="#apostila">📄 Apostila (brinde)</a>
-<a href="#estoque">📦 App Controle de Estoque</a>
-<a href="#termos-privacidade">⚖️ Termos e Privacidade</a>
+<a href="#estoque" onclick="abrirAppEstoque()">📦 App Controle de Estoque</a>
+<a href="#termo-curso">🔒 Privacidade e Autenticidade</a>
 </nav>
 </header>
 <div class="wrap">
 <div class="card">
 <p class="price">De <s>R$ 47,00</s> por <b>R$ 27,00</b> no lançamento</p>
 <p>✅ 7 aulas em vídeo, 1 por dia &nbsp; ✅ Roteiro completo de cada aula &nbsp; ✅ Checklist e tarefa do dia &nbsp; ✅ Apostila brinde &nbsp; ✅ App de controle de estoque &nbsp; ✅ 7 dias de garantia</p>
-<p><button id="installBtn" class="btn no-print" style="display:none">📲 Instalar o app do curso</button></p>
+<p class="no-print">
+  <button id="installBtn" class="btn" style="display:none">📲 Instalar o app do curso</button>
+  <button type="button" class="btn navy" onclick="abrirAppEstoque()">📦 Acessar App Controle de Estoque</button>
+</p>
 <p style="font-size:13px;color:#64748b">Tudo neste arquivo: as 7 aulas, a apostila e o controle de estoque. Funciona offline depois da primeira visita. Criado por <strong>@Carlamitertech</strong>.</p>
 <h3>Seu progresso</h3>
 <div class="progress"><div id="bar"></div></div>
@@ -411,197 +401,108 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 </section>
 </div>
 
-<div id="estoque">
-<div class="card">
-<h2>📦 App Controle de Estoque — tudo do curso em um só lugar</h2>
-<p>Use o app diretamente aqui ou <strong>baixe o arquivo do app</strong> para ter no seu aparelho após o curso. Tudo que você salvar (produtos, movimentações, clientes, agenda, caixa, preços e plano de 30 dias) fica gravado com segurança mesmo se você fechar ou sair do app — e você também pode baixar um arquivo de backup (.json) ou CSV sempre que quiser.</p>
-<p class="no-print">
-  <button id="installEstoqueBtn" class="btn" onclick="instalarAppEstoque()">📲 Instalar no celular</button>
-  <button class="btn navy" onclick="baixarAppCompletoHTML()">⬇️ Baixar o arquivo do app</button>
-  <button class="btn ghost" onclick="baixarBackupJSON()">💾 Baixar backup (.json)</button>
-  <button class="btn ghost" onclick="document.getElementById('restaurarJsonInput').click()">📂 Restaurar backup</button>
-  <input type="file" id="restaurarJsonInput" accept=".json,application/json" style="display:none" onchange="restaurarBackupJSON(event)">
-</p>
-<p id="installEstoqueMsg" style="font-size:14px;color:#475569">💾 Persistência ativa: seus dados ficam salvos automaticamente neste navegador/aparelho (via <code>localStorage</code> + <code>IndexedDB</code>), mesmo fechando a aba ou saindo do app. Para levar para outro celular ou computador, use <strong>Baixar backup (.json)</strong> e <strong>Restaurar backup</strong>.</p>
-<p><a class="btn navy" href="#topo">← Voltar ao curso</a> <a class="btn" href="#apostila">Abrir a apostila →</a></p>
+<!-- OPÇÃO PARA ABRIR O APP CONTROLE DE ESTOQUE (HTML PWA SEPARADO) DENTRO DO CURSO -->
+<div class="card" id="estoque">
+  <h2>📦 App Controle de Estoque (HTML PWA)</h2>
+  <p>Acesse o aplicativo de <strong>Controle de Estoque</strong> diretamente aqui dentro do curso ou baixe o arquivo HTML PWA separado no seu celular ou computador.</p>
+  <p class="no-print">
+    <button type="button" class="btn" onclick="abrirAppEstoque()">🚀 Abrir App Controle de Estoque</button>
+    <button type="button" class="btn navy" onclick="baixarAppEstoquePWA()">⬇️ Baixar HTML PWA do Estoque</button>
+    <button type="button" class="btn ghost" onclick="fecharAppEstoque()">✖ Fechar app</button>
+  </p>
 
-<div class="app-subtabs no-print">
-  <button class="active" onclick="abrirPainelApp('painel-estoque',this)">📦 Estoque (Aula 4)</button>
-  <button onclick="abrirPainelApp('painel-clientes',this)">👥 Clientes (Aula 1)</button>
-  <button onclick="abrirPainelApp('painel-agenda',this)">📅 Agenda (Aula 2)</button>
-  <button onclick="abrirPainelApp('painel-caixa',this)">💰 Dinheiro (Aula 3)</button>
-  <button onclick="abrirPainelApp('painel-preco',this)">🏷️ Preço Certo (Aula 5)</button>
-  <button onclick="abrirPainelApp('painel-rotina',this)">✅ Rotina & 30 Dias (Aulas 6–7)</button>
-</div>
-
-<div id="painel-estoque" class="app-painel active">
-  <div class="cards" style="margin-bottom:14px">
-    <div class="stat">Produtos<b id="tProdutos">0</b></div>
-    <div class="stat">Em estoque baixo<b id="tBaixo">0</b></div>
-    <div class="stat">Valor em estoque (custo)<b id="tValorCusto">R$ 0,00</b></div>
-    <div class="stat">Valor em estoque (venda)<b id="tValorVenda">R$ 0,00</b></div>
-  </div>
-  <p id="dashResumo" style="font-weight:bold"></p>
-  <input id="busca" placeholder="Buscar produto… ex.: shampoo, tinta" oninput="render()">
-  <div class="tabs">
-    <button class="active" onclick="showTab('produtos',this)">Produtos</button>
-    <button onclick="showTab('mov',this)">Movimentações</button>
-    <button onclick="showTab('baixo',this)">⚠️ Estoque baixo</button>
-  </div>
-  <section id="produtos" class="active">
-    <h3>Adicionar produto</h3>
-    <form onsubmit="addProduto(event)">
-      <input id="pNome" placeholder="Nome do produto (ex.: Shampoo 500 ml)" required>
-      <input id="pCat" placeholder="Categoria (ex.: Cabelo, Material, Venda)">
-      <input id="pQtd" type="number" min="0" step="1" placeholder="Quantidade atual" required>
-      <input id="pCusto" type="number" min="0" step="0.01" placeholder="Preço de custo (R$)" required>
-      <input id="pVenda" type="number" min="0" step="0.01" placeholder="Preço de venda (R$)" required>
-      <input id="pMin" type="number" min="0" step="1" placeholder="Quantidade mínima (alerta)" required>
-      <button type="submit" class="full">Adicionar produto</button>
-    </form>
-    <div class="table-wrap">
-      <table><thead><tr><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Custo</th><th>Venda</th><th>Mín.</th><th>Status</th><th></th></tr></thead><tbody id="listaProdutos"></tbody></table>
+  <div id="estoque-box">
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:16px 0">
+    <div class="cards" style="margin-bottom:14px">
+      <div class="stat">Produtos<b id="tProdutos">0</b></div>
+      <div class="stat">Em estoque baixo<b id="tBaixo">0</b></div>
+      <div class="stat">Valor em estoque (custo)<b id="tValorCusto">R$ 0,00</b></div>
+      <div class="stat">Valor em estoque (venda)<b id="tValorVenda">R$ 0,00</b></div>
     </div>
-  </section>
-  <section id="mov">
-    <h3>Registrar movimentação (entrada ou saída)</h3>
-    <form onsubmit="addMov(event)">
-      <select id="mProd" required></select>
-      <select id="mTipo"><option value="entrada">Entrada (comprou / recebeu)</option><option value="saida">Saída (vendeu / usou)</option></select>
-      <input id="mQtd" type="number" min="1" step="1" placeholder="Quantidade" required>
-      <input id="mData" type="date" required>
-      <input id="mMotivo" placeholder="Motivo (ex.: venda, uso no atendimento, compra)" class="full" required>
-      <button type="submit" class="full">Registrar movimentação</button>
-    </form>
-    <div class="table-wrap">
-      <table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd.</th><th>Motivo</th></tr></thead><tbody id="listaMov"></tbody></table>
+    <p id="dashResumo" style="font-weight:bold"></p>
+
+    <input id="busca" placeholder="Buscar produto… ex.: shampoo, tinta" oninput="render()">
+    <div class="tabs">
+      <button class="active" onclick="showTab('produtos',this)">Produtos</button>
+      <button onclick="showTab('mov',this)">Movimentações</button>
+      <button onclick="showTab('baixo',this)">⚠️ Estoque baixo</button>
     </div>
-  </section>
-  <section id="baixo">
-    <h3>⚠️ Estoque baixo — comprar de novo</h3>
-    <p>Estes produtos estão na quantidade mínima ou abaixo dela. Compre antes de acabar — quem espera acabar, perde venda.</p>
-    <div class="table-wrap">
-      <table><thead><tr><th>Produto</th><th>Qtd.</th><th>Mín.</th><th>Falta</th><th>Preço de venda</th></tr></thead><tbody id="listaBaixo"></tbody></table>
+
+    <section id="produtos" class="active">
+      <h3>Adicionar produto</h3>
+      <form onsubmit="addProduto(event)">
+        <input id="pNome" placeholder="Nome do produto (ex.: Shampoo 500 ml)" required>
+        <input id="pCat" placeholder="Categoria (ex.: Cabelo, Material, Venda)">
+        <input id="pQtd" type="number" min="0" step="1" placeholder="Quantidade atual" required>
+        <input id="pCusto" type="number" min="0" step="0.01" placeholder="Preço de custo (R$)" required>
+        <input id="pVenda" type="number" min="0" step="0.01" placeholder="Preço de venda (R$)" required>
+        <input id="pMin" type="number" min="0" step="1" placeholder="Quantidade mínima (alerta)" required>
+        <button type="submit" class="full">Adicionar produto</button>
+      </form>
+      <div class="table-wrap">
+        <table><thead><tr><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Custo</th><th>Venda</th><th>Mín.</th><th>Status</th><th></th></tr></thead><tbody id="listaProdutos"></tbody></table>
+      </div>
+    </section>
+
+    <section id="mov">
+      <h3>Registrar movimentação (entrada ou saída)</h3>
+      <form onsubmit="addMov(event)">
+        <select id="mProd" required></select>
+        <select id="mTipo"><option value="entrada">Entrada (comprou / recebeu)</option><option value="saida">Saída (vendeu / usou)</option></select>
+        <input id="mQtd" type="number" min="1" step="1" placeholder="Quantidade" required>
+        <input id="mData" type="date" required>
+        <input id="mMotivo" placeholder="Motivo (ex.: venda, uso no atendimento, compra)" class="full" required>
+        <button type="submit" class="full">Registrar movimentação</button>
+      </form>
+      <div class="table-wrap">
+        <table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd.</th><th>Motivo</th></tr></thead><tbody id="listaMov"></tbody></table>
+      </div>
+    </section>
+
+    <section id="baixo">
+      <h3>⚠️ Estoque baixo — comprar de novo</h3>
+      <p>Estes produtos estão na quantidade mínima ou abaixo dela. Compre antes de acabar — quem espera acabar, perde venda.</p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Produto</th><th>Qtd.</th><th>Mín.</th><th>Falta</th><th>Preço de venda</th></tr></thead><tbody id="listaBaixo"></tbody></table>
+      </div>
+    </section>
+
+    <div class="actions no-print">
+      <button onclick="exportCSV()">Exportar CSV</button>
+      <button class="navy" onclick="window.print()">Imprimir</button>
+      <button class="danger" onclick="limparExemplos()">Limpar dados de exemplo</button>
+      <button class="navy" onclick="restaurarExemplos()">Restaurar exemplos</button>
     </div>
-  </section>
-  <div class="actions no-print">
-    <button onclick="exportCSV()">Exportar CSV</button>
-    <button class="navy" onclick="window.print()">Imprimir</button>
-    <button class="danger" onclick="limparExemplos()">Limpar dados de exemplo</button>
-    <button class="navy" onclick="restaurarExemplos()">Restaurar exemplos</button>
+
+    <!-- TERMO NO FINAL DO APP -->
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0" class="no-print">
+      <button type="button" class="btn ghost" onclick="alternarTermoApp()">🔒 Termo de Privacidade e Proibição de Cópias do App</button>
+      <div id="termoAppBox" class="legal-box">
+        <h3>Termo do Aplicativo — @carlamitertech</h3>
+        <p><strong>Criador do app:</strong> este aplicativo foi criado e desenvolvido por <strong>@carlamitertech</strong>.</p>
+        <p><strong>Proibição de cópias:</strong> não é permitida a cópia, reprodução, clonagem, distribuição, revenda ou publicação deste aplicativo ou de seu código sem autorização expressa de <strong>@carlamitertech</strong>.</p>
+        <p><strong>Privacidade:</strong> os dados cadastrados ficam salvos localmente no navegador/aparelho do próprio usuário (<code>localStorage</code> e <code>IndexedDB</code>), sem envio automático para servidores externos de terceiros.</p>
+      </div>
+    </div>
   </div>
 </div>
 
-<div id="painel-clientes" class="app-painel">
-  <h3>👥 Clientes em um só lugar (Aula 1)</h3>
-  <p style="font-size:14px;color:#475569">Anote nome, WhatsApp, o que comprou/fez e quando foi a última vez. Meta inicial do curso: 20 clientes.</p>
-  <form class="grid-2" onsubmit="addClienteApp(event)">
-    <input id="cliNome" placeholder="Nome do cliente (ex.: Ana Souza)" required>
-    <input id="cliWhats" placeholder="WhatsApp com DDD (ex.: 31987651010)" required>
-    <input id="cliServ" placeholder="O que comprou / serviço fez" required>
-    <input id="cliUltima" type="date" required>
-    <button type="submit" class="full">Salvar cliente</button>
-  </form>
-  <div class="table-wrap">
-    <table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Comprou / Serviço</th><th>Última vez</th><th></th></tr></thead><tbody id="listaClientesApp"></tbody></table>
+<!-- TERMO DE PRIVACIDADE E AUTENTICIDADE NO FINAL DO CURSO ESCRITO -->
+<div class="card" id="termo-curso">
+  <h2>🔒 Termo de Privacidade e Autenticidade do Curso</h2>
+  <p>Curso criado por <strong>@Carlamitertech</strong>. Clique no botão abaixo para ler ou ocultar o termo completo:</p>
+  <p class="no-print"><button type="button" class="navy" onclick="alternarTermoCurso()">📄 Abrir Termo de Privacidade e Autenticidade</button></p>
+  <div id="termoCursoBox" class="legal-box">
+    <h3>1. Autenticidade e Autoria</h3>
+    <p>Este curso, seu conteúdo escrito, roteiros, apostila e materiais complementares foram criados por <strong>@Carlamitertech</strong>.</p>
+    <h3>2. Proibição de Cópias</h3>
+    <p><strong>Não é permitida cópia:</strong> é expressamente proibida a cópia, reprodução total ou parcial, distribuição, compartilhamento não autorizado ou revenda deste curso e de seus materiais sem permissão prévia de <strong>@Carlamitertech</strong>.</p>
+    <h3>3. Privacidade</h3>
+    <p>O progresso das aulas e os registros locais ficam armazenados no próprio aparelho/navegador do usuário, respeitando a sua privacidade.</p>
   </div>
 </div>
-
-<div id="painel-agenda" class="app-painel">
-  <h3>📅 Agenda sem conflito (Aula 2)</h3>
-  <p style="font-size:14px;color:#475569">Marque início e fim de cada atendimento para não encavalar horários, confirme no WhatsApp e registre faltas.</p>
-  <form class="grid-2" onsubmit="addAgendaApp(event)">
-    <input id="agCliente" placeholder="Nome do cliente" required>
-    <input id="agServ" placeholder="Serviço (ex.: Corte de cabelo)" required>
-    <input id="agData" type="date" required>
-    <input id="agWhats" placeholder="WhatsApp (opcional)">
-    <div><label style="font-size:12px;color:#64748b">Início</label><input id="agInicio" type="time" required></div>
-    <div><label style="font-size:12px;color:#64748b">Fim</label><input id="agFim" type="time" required></div>
-    <button type="submit" class="full">Agendar atendimento</button>
-  </form>
-  <div class="table-wrap">
-    <table><thead><tr><th>Data</th><th>Horário</th><th>Cliente</th><th>Serviço</th><th>Status</th><th></th></tr></thead><tbody id="listaAgendaApp"></tbody></table>
-  </div>
 </div>
-
-<div id="painel-caixa" class="app-painel">
-  <h3>💰 Dinheiro separado e visível (Aula 3)</h3>
-  <div class="cards" style="margin-bottom:12px">
-    <div class="stat">Entradas<b id="cxEntradas">R$ 0,00</b></div>
-    <div class="stat">Saídas<b id="cxSaidas">R$ 0,00</b></div>
-    <div class="stat">Saldo do caixa<b id="cxSaldo">R$ 0,00</b></div>
-  </div>
-  <form class="grid-2" onsubmit="addCaixaApp(event)">
-    <select id="cxTipo"><option value="entrada">Entrada (+ o que entrou)</option><option value="saida">Saída (− o que saiu)</option></select>
-    <input id="cxValor" type="number" min="0.01" step="0.01" placeholder="Valor (R$)" required>
-    <input id="cxDesc" placeholder="O que foi (ex.: Corte de cabelo, Material)" required>
-    <input id="cxData" type="date" required>
-    <button type="submit" class="full">Lançar no caixa</button>
-  </form>
-  <div class="table-wrap">
-    <table><thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Valor</th><th></th></tr></thead><tbody id="listaCaixaApp"></tbody></table>
-  </div>
-</div>
-
-<div id="painel-preco" class="app-painel">
-  <h3>🏷️ Seu preço certo (Aula 5)</h3>
-  <p style="font-size:14px;color:#475569">Some material + seu tempo + custos do mês divididos pelos atendimentos, e compare com o preço que você cobra.</p>
-  <form class="grid-2" onsubmit="calcPrecoApp(event)">
-    <input id="prNome" placeholder="Nome do serviço ou produto (ex.: Corte de cabelo)" class="full" required>
-    <div><label style="font-size:12px;color:#64748b">Material (R$)</label><input id="prMat" type="number" min="0" step="0.01" value="10" required></div>
-    <div><label style="font-size:12px;color:#64748b">Seu tempo (R$)</label><input id="prTempo" type="number" min="0" step="0.01" value="40" required></div>
-    <div><label style="font-size:12px;color:#64748b">Custos do mês divididos (R$)</label><input id="prFixo" type="number" min="0" step="0.01" value="10" required></div>
-    <div><label style="font-size:12px;color:#64748b">Preço cobrado hoje (R$)</label><input id="prVenda" type="number" min="0" step="0.01" value="89.90" required></div>
-    <button type="submit" class="full">Calcular e salvar preço</button>
-  </form>
-  <div id="prResultado" class="calc-box" style="display:none"></div>
-  <div class="table-wrap">
-    <table><thead><tr><th>Item</th><th>Custo</th><th>Preço</th><th>Lucro</th><th></th></tr></thead><tbody id="listaPrecosApp"></tbody></table>
-  </div>
-</div>
-
-<div id="painel-rotina" class="app-painel">
-  <h3>✅ Rotina diária de 1 hora (Aula 6)</h3>
-  <div id="checklistRotinaApp"></div>
-  <button type="button" class="btn ghost" style="margin-top:10px" onclick="limparRotinaApp()">Desmarcar para o próximo dia</button>
-  <h3 style="margin-top:22px">🎯 Plano dos próximos 30 dias — 5 linhas (Aula 7)</h3>
-  <form class="grid-2" onsubmit="salvarPlanoApp(event)">
-    <input id="pl1" placeholder="1. Quantos clientes novos quero atender?" class="full">
-    <input id="pl2" placeholder="2. Quanto quero que entre no mês (R$)?" class="full">
-    <input id="pl3" placeholder="3. O que vou organizar primeiro se bagunçar de novo?" class="full">
-    <input id="pl4" placeholder="4. Quando vou revisar os preços?" class="full">
-    <input id="pl5" placeholder="5. O que vou fazer quando completar os 30 dias?" class="full">
-    <button type="submit" class="full">Salvar plano de 30 dias</button>
-  </form>
-  <p id="plSalvoMsg" style="font-size:14px;color:#0f766e;font-weight:bold"></p>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h2>Próximo passo</h2>
-<p>Você completou os 7 dias? O próximo passo é ter um sistema pronto para guardar tudo isso em um só lugar, no celular, sem papel — o pacote dos 30 sistemas da Carlamitertech. Mas mesmo sem sistema, o que você aprendeu aqui já muda o seu dia a dia.</p>
-<p><a class="btn" href="#estoque">Praticar agora no controle de estoque →</a></p>
-</div>
-
-<div class="card" id="termos-privacidade">
-<h2>⚖️ Termos de Uso e Política de Privacidade</h2>
-<p>Criado e desenvolvido por <strong>@Carlamitertech</strong>. Clique no botão abaixo para abrir ou ocultar o texto completo em um só lugar:</p>
-<p class="no-print"><button type="button" class="navy" onclick="alternarTermos()">📄 Ler Termos de Uso e Política de Privacidade</button></p>
-<div id="caixaTermos" class="legal-box">
-  <h3>1. Autoria e Responsável</h3>
-  <p>O curso <strong>Organize Seu Negócio em 7 Dias</strong>, a apostila complementar e o aplicativo <strong>Controle de Estoque</strong> (incluindo suas ferramentas de clientes, agenda, financeiro, preço certo, rotina e plano de 30 dias) são criados e mantidos por <strong>@Carlamitertech</strong>.</p>
-  <h3>2. Termos de Uso</h3>
-  <p>Ao acessar o curso ou utilizar o aplicativo, o usuário concorda em utilizá-los para fins lícitos de gestão e organização do próprio pequeno negócio ou estudo. É proibida a revenda, distribuição não autorizada ou cópia comercial integral dos materiais protegidos sem permissão prévia de <strong>@Carlamitertech</strong>.</p>
-  <p>As ferramentas, cálculos de preço, modelos e checklists têm caráter educativo e organizacional; decisões financeiras, fiscais ou comerciais tomadas pelo usuário são de sua exclusiva responsabilidade.</p>
-  <h3>3. Política de Privacidade e Armazenamento dos Dados</h3>
-  <p><strong>Seus dados ficam com você:</strong> as informações inseridas no app são armazenadas localmente no navegador/aparelho do próprio usuário (<code>localStorage</code> e <code>IndexedDB</code>), para que continuem salvos mesmo ao fechar ou sair do aplicativo.</p>
-  <p><strong>Sem envio automático para terceiros:</strong> o aplicativo funciona de forma local/offline após carregado e não envia automaticamente os dados cadastrados do seu negócio para servidores externos de terceiros. Recomenda-se usar periodicamente a função de <strong>Baixar backup (.json)</strong> ou exportar CSV.</p>
-  <p><strong>Atualizações e contato:</strong> este documento pode ser atualizado por <strong>@Carlamitertech</strong>. Dúvidas ou suporte podem ser tratados diretamente pelo perfil oficial <strong>@Carlamitertech</strong>.</p>
-</div>
-</div>
-</div>
-<footer>Feito com @Carlamitertech — Tecnologia, Sistemas e Inovação • Organize Seu Negócio em 7 Dias</footer>
+<footer>Feito com @Carlamitertech — Tecnologia, Sistemas e Inovação • Organize Seu Negócio em 7 Dias • Não é permitida cópia</footer>
 
 <script>
 function extrairIdYouTube(valor) {
@@ -648,6 +549,17 @@ document.querySelectorAll('.done').forEach(function(cb){
 });
 updateBar();
 
+function abrirAppEstoque(){
+  var box=document.getElementById('estoque-box');
+  if(box)box.classList.add('aberto');
+  var sec=document.getElementById('estoque');
+  if(sec)sec.scrollIntoView({behavior:'smooth'});
+}
+function fecharAppEstoque(){
+  var box=document.getElementById('estoque-box');
+  if(box)box.classList.remove('aberto');
+}
+
 function imprimirApostila(){
   document.body.classList.add('print-apostila');
   window.print();
@@ -659,27 +571,12 @@ function baixarApostilaPDF(){
 }
 window.addEventListener('afterprint', function(){document.body.classList.remove('print-apostila');});
 
-function alternarTermos(){document.getElementById('caixaTermos').classList.toggle('open');}
+function alternarTermoCurso(){document.getElementById('termoCursoBox').classList.toggle('open');}
+function alternarTermoApp(){document.getElementById('termoAppBox').classList.toggle('open');}
 
 var deferredPrompt=null;var installBtn=document.getElementById('installBtn');
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;installBtn.style.display='inline-block';});
 installBtn.addEventListener('click',function(){if(!deferredPrompt)return;deferredPrompt.prompt();deferredPrompt.userChoice.then(function(){deferredPrompt=null;installBtn.style.display='none';});});
-
-function instalarAppEstoque(){
-  var msg=document.getElementById('installEstoqueMsg');
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(choice){
-      if(choice && choice.outcome==='accepted'){msg.textContent='Pronto! O app está sendo instalado na tela inicial.';}
-      else{msg.textContent='Instalação cancelada. Você pode tentar de novo quando quiser.';}
-      deferredPrompt=null;
-    });
-    return;
-  }
-  var isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if(isIOS){msg.textContent='No iPhone: toque em Compartilhar (o quadrado com a seta), role e toque em "Adicionar à Tela de Início" e depois em "Adicionar".';}
-  else{msg.textContent='Para instalar: abra no Chrome do celular, toque nos 3 pontinhos no canto e toque em "Instalar app" ou "Adicionar à tela inicial". Se preferir, clique em "Baixar o arquivo do app".';}
-}
 </script>
 
 <script>
@@ -697,26 +594,7 @@ var SEED={
     {"data": "2026-12-05", "produto": "Shampoo 500 ml", "tipo": "saida", "qtd": 1, "motivo": "Uso no atendimento"},
     {"data": "2026-12-06", "produto": "Tinta para cabelo", "tipo": "saida", "qtd": 1, "motivo": "Venda"},
     {"data": "2026-12-07", "produto": "Shampoo 500 ml", "tipo": "entrada", "qtd": 5, "motivo": "Compra no fornecedor"}
-  ],
-  "clientes": [
-    {"nome": "Ana Souza", "whats": "31987651010", "serv": "Corte de cabelo", "ultima": "2026-12-05"},
-    {"nome": "Carlos Mendes", "whats": "31987652020", "serv": "Barba completa", "ultima": "2026-12-06"},
-    {"nome": "Mariana Lima", "whats": "31987653030", "serv": "Corte e barba", "ultima": "2026-12-08"}
-  ],
-  "agenda": [
-    {"data": "2026-12-05", "inicio": "09:00", "fim": "10:00", "cliente": "Ana Souza", "serv": "Corte de cabelo", "whats": "31987651010", "status": "Confirmado"},
-    {"data": "2026-12-05", "inicio": "10:15", "fim": "11:00", "cliente": "Carlos Mendes", "serv": "Barba completa", "whats": "31987652020", "status": "Pendente"}
-  ],
-  "caixa": [
-    {"data": "2026-12-05", "desc": "Corte de cabelo", "tipo": "entrada", "valor": 89.90},
-    {"data": "2026-12-06", "desc": "Barba completa", "tipo": "entrada", "valor": 149.90},
-    {"data": "2026-12-07", "desc": "Material", "tipo": "saida", "valor": 60.00}
-  ],
-  "precos": [
-    {"nome": "Corte de cabelo", "custo": 60.00, "venda": 89.90, "lucro": 29.90}
-  ],
-  "rotina": [false, false, false, false],
-  "plano30": {"pl1": "", "pl2": "", "pl3": "", "pl4": "", "pl5": ""}
+  ]
 };
 
 function normalizarEstado(d){
@@ -724,13 +602,7 @@ function normalizarEstado(d){
   if(!d||typeof d!=='object')return base;
   return {
     produtos: Array.isArray(d.produtos)?d.produtos:base.produtos,
-    movs: Array.isArray(d.movs)?d.movs:base.movs,
-    clientes: Array.isArray(d.clientes)?d.clientes:base.clientes,
-    agenda: Array.isArray(d.agenda)?d.agenda:base.agenda,
-    caixa: Array.isArray(d.caixa)?d.caixa:base.caixa,
-    precos: Array.isArray(d.precos)?d.precos:base.precos,
-    rotina: Array.isArray(d.rotina)?d.rotina:base.rotina,
-    plano30: (d.plano30&&typeof d.plano30==='object')?Object.assign(base.plano30,d.plano30):base.plano30
+    movs: Array.isArray(d.movs)?d.movs:base.movs
   };
 }
 
@@ -773,7 +645,7 @@ abrirIDB(function(db){
       if(!localRaw && req.result){
         state=normalizarEstado(req.result);
         try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
-        renderAllApp();
+        render();
       }
     };
   }catch(e){}
@@ -783,13 +655,6 @@ function brl(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',cur
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function hojeData(){return new Date().toISOString().slice(0,10);}
 function isLow(p){return Number(p.qtd)<=Number(p.min);}
-
-function abrirPainelApp(id,btn){
-  document.querySelectorAll('.app-painel').forEach(function(p){p.classList.remove('active');});
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.app-subtabs button').forEach(function(b){b.classList.remove('active');});
-  if(btn)btn.classList.add('active');
-}
 
 function showTab(id,btn){
   document.querySelectorAll('#estoque section').forEach(function(s){s.classList.remove('active');});
@@ -838,115 +703,6 @@ function addMov(e){
   save();render();e.target.reset();document.getElementById('mData').value=hojeData();
 }
 
-function renderClientesApp(){
-  document.getElementById('listaClientesApp').innerHTML=state.clientes.map(function(c,i){
-    var num=(c.whats||'').replace(/\D/g,'');
-    var link=num?'https://wa.me/55'+num+'?text='+encodeURIComponent('Oi, '+c.nome.split(' ')[0]+'! Tudo bem?'):'';
-    return '<tr><td><b>'+esc(c.nome)+'</b></td><td>'+esc(c.whats)+'</td><td>'+esc(c.serv)+'</td><td>'+esc(c.ultima)+'</td><td>'+(link?'<a href="'+link+'" target="_blank" style="text-decoration:none"><button type="button">WhatsApp</button></a> ':'')+'<button type="button" class="danger" onclick="delClienteApp('+i+')">Excluir</button></td></tr>';
-  }).join('')||'<tr><td colspan="5">Nenhum cliente cadastrado ainda.</td></tr>';
-}
-function addClienteApp(e){
-  e.preventDefault();
-  state.clientes.push({nome:document.getElementById('cliNome').value.trim(),whats:document.getElementById('cliWhats').value.trim(),serv:document.getElementById('cliServ').value.trim(),ultima:document.getElementById('cliUltima').value});
-  save();renderClientesApp();e.target.reset();document.getElementById('cliUltima').value=hojeData();
-}
-function delClienteApp(i){if(confirm('Excluir cliente?')){state.clientes.splice(i,1);save();renderClientesApp();}}
-
-function renderAgendaApp(){
-  var ord=state.agenda.map(function(a,i){return {a:a,i:i};}).sort(function(x,y){return (x.a.data+x.a.inicio).localeCompare(y.a.data+y.a.inicio);});
-  document.getElementById('listaAgendaApp').innerHTML=ord.map(function(x){
-    var a=x.a,i=x.i;
-    var num=(a.whats||'').replace(/\D/g,'');
-    var msg='Oi, '+a.cliente.split(' ')[0]+'! Confirmando seu horário ('+a.serv+') dia '+a.data.split('-').reverse().join('/')+' às '+a.inicio+', tá certo?';
-    var link=num?'https://wa.me/55'+num+'?text='+encodeURIComponent(msg):'';
-    var cls=a.status==='Confirmado'?'ok':(a.status==='Faltou'?'low':'warn');
-    return '<tr><td>'+esc(a.data)+'</td><td><b>'+esc(a.inicio)+' – '+esc(a.fim)+'</b></td><td>'+esc(a.cliente)+'</td><td>'+esc(a.serv)+'</td><td><span class="badge '+cls+'">'+esc(a.status)+'</span></td><td><button type="button" onclick="setStatusAgenda('+i+',\'Confirmado\')">Confirmar</button> <button type="button" class="navy" onclick="setStatusAgenda('+i+',\'Faltou\')">Faltou</button> '+(link?'<a href="'+link+'" target="_blank" style="text-decoration:none"><button type="button" class="ghost">Confirmar Zap</button></a> ':'')+'<button type="button" class="danger" onclick="delAgendaApp('+i+')">Excluir</button></td></tr>';
-  }).join('')||'<tr><td colspan="6">Nenhum atendimento agendado.</td></tr>';
-}
-function addAgendaApp(e){
-  e.preventDefault();
-  var data=document.getElementById('agData').value;
-  var inicio=document.getElementById('agInicio').value;
-  var fim=document.getElementById('agFim').value;
-  if(fim<=inicio){alert('O horário de término deve ser após o horário de início.');return;}
-  var choque=state.agenda.some(function(a){return a.data===data&&a.status!=='Faltou'&&(inicio<a.fim&&fim>a.inicio);});
-  if(choque&&!confirm('Já existe outro atendimento nesse horário. Deseja agendar mesmo assim?'))return;
-  state.agenda.push({data:data,inicio:inicio,fim:fim,cliente:document.getElementById('agCliente').value.trim(),serv:document.getElementById('agServ').value.trim(),whats:document.getElementById('agWhats').value.trim(),status:'Pendente'});
-  save();renderAgendaApp();e.target.reset();document.getElementById('agData').value=hojeData();
-}
-function setStatusAgenda(i,st){state.agenda[i].status=st;save();renderAgendaApp();}
-function delAgendaApp(i){if(confirm('Excluir agendamento?')){state.agenda.splice(i,1);save();renderAgendaApp();}}
-
-function renderCaixaApp(){
-  var ent=state.caixa.filter(function(c){return c.tipo==='entrada';}).reduce(function(a,c){return a+Number(c.valor||0);},0);
-  var sai=state.caixa.filter(function(c){return c.tipo==='saida';}).reduce(function(a,c){return a+Number(c.valor||0);},0);
-  document.getElementById('cxEntradas').textContent=brl(ent);
-  document.getElementById('cxSaidas').textContent=brl(sai);
-  document.getElementById('cxSaldo').textContent=brl(ent-sai);
-  document.getElementById('listaCaixaApp').innerHTML=state.caixa.slice().reverse().map(function(c,rev){
-    var idx=state.caixa.length-1-rev;
-    return '<tr><td>'+esc(c.data)+'</td><td>'+esc(c.desc)+'</td><td><span class="badge '+(c.tipo==='entrada'?'ok':'low')+'">'+(c.tipo==='entrada'?'+ Entrada':'− Saída')+'</span></td><td><b>'+brl(c.valor)+'</b></td><td><button type="button" class="danger" onclick="delCaixaApp('+idx+')">Excluir</button></td></tr>';
-  }).join('')||'<tr><td colspan="5">Nenhum lançamento no caixa.</td></tr>';
-}
-function addCaixaApp(e){
-  e.preventDefault();
-  state.caixa.push({tipo:document.getElementById('cxTipo').value,valor:Number(document.getElementById('cxValor').value),desc:document.getElementById('cxDesc').value.trim(),data:document.getElementById('cxData').value});
-  save();renderCaixaApp();e.target.reset();document.getElementById('cxData').value=hojeData();
-}
-function delCaixaApp(i){if(confirm('Excluir lançamento?')){state.caixa.splice(i,1);save();renderCaixaApp();}}
-
-function calcPrecoApp(e){
-  e.preventDefault();
-  var nome=document.getElementById('prNome').value.trim();
-  var mat=Number(document.getElementById('prMat').value);
-  var tempo=Number(document.getElementById('prTempo').value);
-  var fixo=Number(document.getElementById('prFixo').value);
-  var venda=Number(document.getElementById('prVenda').value);
-  var custo=mat+tempo+fixo;
-  var lucro=venda-custo;
-  var box=document.getElementById('prResultado');
-  box.style.display='block';
-  box.innerHTML='<div><b>'+esc(nome)+'</b></div><div>Custo total: <b>'+brl(custo)+'</b> • Lucro: <b>'+brl(lucro)+'</b></div>';
-  state.precos.push({nome:nome,custo:custo,venda:venda,lucro:lucro});
-  save();renderPrecosApp();
-}
-function renderPrecosApp(){
-  document.getElementById('listaPrecosApp').innerHTML=state.precos.map(function(p,i){
-    return '<tr><td><b>'+esc(p.nome)+'</b></td><td>'+brl(p.custo)+'</td><td>'+brl(p.venda)+'</td><td><span class="badge '+(p.lucro>0?'ok':'low')+'">'+brl(p.lucro)+'</span></td><td><button type="button" class="danger" onclick="delPrecoApp('+i+')">Excluir</button></td></tr>';
-  }).join('')||'<tr><td colspan="5">Calcule o preço dos seus principais serviços/produtos acima.</td></tr>';
-}
-function delPrecoApp(i){state.precos.splice(i,1);save();renderPrecosApp();}
-
-var PASSOS_ROTINA=[
-  '1. Olhar a agenda de amanhã e confirmar os atendimentos no WhatsApp',
-  '2. Anotar o dinheiro do dia (o que entrou e o que saiu)',
-  '3. Olhar o estoque e ver se algum item chegou no ponto de compra',
-  '4. Responder as mensagens de clientes que ficaram para trás'
-];
-function renderRotinaApp(){
-  document.getElementById('checklistRotinaApp').innerHTML=PASSOS_ROTINA.map(function(txt,i){
-    var ok=!!state.rotina[i];
-    return '<label class="rotina-row '+(ok?'feito':'')+'"><input type="checkbox" '+(ok?'checked':'')+' onchange="toggleRotinaApp('+i+',this.checked)"><span>'+esc(txt)+'</span></label>';
-  }).join('');
-  ['pl1','pl2','pl3','pl4','pl5'].forEach(function(k){
-    document.getElementById(k).value=(state.plano30&&state.plano30[k])||'';
-  });
-}
-function toggleRotinaApp(i,v){state.rotina[i]=v;save();renderRotinaApp();}
-function limparRotinaApp(){state.rotina=[false,false,false,false];save();renderRotinaApp();}
-function salvarPlanoApp(e){
-  e.preventDefault();
-  state.plano30={
-    pl1:document.getElementById('pl1').value,
-    pl2:document.getElementById('pl2').value,
-    pl3:document.getElementById('pl3').value,
-    pl4:document.getElementById('pl4').value,
-    pl5:document.getElementById('pl5').value
-  };
-  save();
-  document.getElementById('plSalvoMsg').textContent='✅ Plano de 30 dias salvo neste aparelho!';
-}
-
 function downloadBlob(nome,conteudo,tipo){
   var blob=new Blob([conteudo],{type:tipo});
   var a=document.createElement('a');
@@ -964,58 +720,27 @@ function exportCSV(){
   downloadBlob('controle-estoque-exportacao.csv','\ufeff'+csv,'text/csv;charset=utf-8');
 }
 
-function baixarBackupJSON(){
-  downloadBlob('backup-negocio-carlamitertech-'+hojeData()+'.json',JSON.stringify(state,null,2),'application/json');
-}
-
-function restaurarBackupJSON(e){
-  var f=e.target.files[0];
-  if(!f)return;
-  var r=new FileReader();
-  r.onload=function(ev){
-    try{
-      var parsed=JSON.parse(ev.target.result);
-      state=normalizarEstado(parsed);
-      save();renderAllApp();
-      alert('✅ Backup restaurado com sucesso!');
-    }catch(err){alert('❌ Arquivo de backup inválido.');}
-  };
-  r.readAsText(f);
-}
-
-function baixarAppCompletoHTML(){
-  var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
-  downloadBlob('app-organize-seu-negocio-carlamitertech.html',html,'text/html;charset=utf-8');
+function baixarAppEstoquePWA(){
+  var pwaHtml='<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Controle de Estoque PWA — @carlamitertech</title>\n<meta name="theme-color" content="#0a1930">\n<link rel="manifest" href="./manifest.webmanifest">\n<style>\n:root{--navy:#0a1930;--teal:#14e0c8;--bg:#f4f7f9;--card:#fff;--text:#12233a;--muted:#64748b}\n*{box-sizing:border-box}\nbody{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}\nheader{background:var(--navy);color:#fff;padding:20px;text-align:center}\nheader h1{margin:6px 0;font-size:24px}header h1 span{color:var(--teal)}\n.wrap{max-width:920px;margin:0 auto;padding:16px}\n.card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 1px 4px rgba(10,25,48,.08)}\n.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}\n.stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px}.stat b{font-size:22px;color:var(--teal);display:block}\ntable{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0;font-size:14px}\ninput,select,button{font-size:15px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%;font-family:inherit}\nbutton{background:var(--teal);border:none;font-weight:bold;cursor:pointer;color:#06231f;width:auto}\nbutton.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;color:#fff}button.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}\n.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#fff;border:2px solid var(--navy)}\n.tabs button.active{background:var(--navy);color:#fff}\nsection{display:none}section.active{display:block}\nform{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}form .full{grid-column:1/-1}form button{width:100%}\n.low{background:#fef2f2}.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#dcfce7;color:#166534}.badge.low{background:#fee2e2;color:#991b1b}\n.table-wrap{overflow-x:auto}\n.termo-box{display:none;background:#f8fafc;border:2px solid var(--navy);border-radius:10px;padding:14px;margin-top:12px}\n.termo-box.open{display:block}\n</style>\n</head>\n<body>\n<header><div>@carlamitertech</div><h1>Controle de <span>Estoque</span></h1></header>\n<div class="wrap"><div class="card">\n<div class="cards"><div class="stat">Produtos<b id="tProdutos">0</b></div><div class="stat">Em estoque baixo<b id="tBaixo">0</b></div><div class="stat">Custo total<b id="tValorCusto">R$ 0,00</b></div><div class="stat">Venda total<b id="tValorVenda">R$ 0,00</b></div></div>\n<input id="busca" placeholder="Buscar produto…" oninput="render()">\n<div class="tabs"><button class="active" onclick="showTab(\'produtos\',this)">Produtos</button><button onclick="showTab(\'mov\',this)">Movimentações</button><button onclick="showTab(\'baixo\',this)">⚠️ Estoque baixo</button></div>\n<section id="produtos" class="active"><h3>Adicionar produto</h3><form onsubmit="addProduto(event)"><input id="pNome" placeholder="Nome" required><input id="pCat" placeholder="Categoria"><input id="pQtd" type="number" min="0" placeholder="Quantidade" required><input id="pCusto" type="number" min="0" step="0.01" placeholder="Custo (R$)" required><input id="pVenda" type="number" min="0" step="0.01" placeholder="Venda (R$)" required><input id="pMin" type="number" min="0" placeholder="Mínimo" required><button type="submit" class="full">Adicionar produto</button></form><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Custo</th><th>Venda</th><th>Mín.</th><th>Status</th><th></th></tr></thead><tbody id="listaProdutos"></tbody></table></div></section>\n<section id="mov"><h3>Movimentação</h3><form onsubmit="addMov(event)"><select id="mProd" required></select><select id="mTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select><input id="mQtd" type="number" min="1" placeholder="Quantidade" required><input id="mData" type="date" required><input id="mMotivo" placeholder="Motivo" class="full" required><button type="submit" class="full">Registrar</button></form><div class="table-wrap"><table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd.</th><th>Motivo</th></tr></thead><tbody id="listaMov"></tbody></table></div></section>\n<section id="baixo"><h3>⚠️ Estoque baixo</h3><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Qtd.</th><th>Mín.</th><th>Preço de venda</th></tr></thead><tbody id="listaBaixo"></tbody></table></div></section>\n<div style="margin-top:18px;padding-top:14px;border-top:1px solid #e2e8f0">\n<button type="button" class="ghost" onclick="document.getElementById(\'termoAppStandalone\').classList.toggle(\'open\')">🔒 Termo do App (@carlamitertech)</button>\n<div id="termoAppStandalone" class="termo-box"><p><strong>Criado por:</strong> @carlamitertech</p><p><strong>Proibição de cópias:</strong> não é permitida cópia, reprodução, clonagem ou distribuição deste aplicativo sem autorização de @carlamitertech.</p><p><strong>Privacidade:</strong> seus dados ficam salvos localmente no seu navegador/aparelho.</p></div>\n</div>\n</div></div>\n<script>\nvar KEY="cm_curso_estoque";\nvar state=JSON.parse(localStorage.getItem(KEY)||"null")||{produtos:[],movs:[]};\nfunction save(){localStorage.setItem(KEY,JSON.stringify(state));}\nfunction brl(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}\nfunction isLow(p){return Number(p.qtd)<=Number(p.min);}\nfunction showTab(id,btn){document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");}\nfunction render(){var q=(document.getElementById("busca").value||"").toLowerCase();var baixos=state.produtos.filter(isLow);document.getElementById("tProdutos").textContent=state.produtos.length;document.getElementById("tBaixo").textContent=baixos.length;document.getElementById("tValorCusto").textContent=brl(state.produtos.reduce((a,p)=>a+p.qtd*p.custo,0));document.getElementById("tValorVenda").textContent=brl(state.produtos.reduce((a,p)=>a+p.qtd*p.venda,0));var list=state.produtos.map((p,i)=>({p,i})).filter(x=>!q||x.p.nome.toLowerCase().includes(q));document.getElementById("listaProdutos").innerHTML=list.map(x=>"<tr class="+(isLow(x.p)?"low":"")+"><td><b>"+x.p.nome+"</b></td><td>"+(x.p.cat||"")+"</td><td>"+x.p.qtd+"</td><td>"+brl(x.p.custo)+"</td><td>"+brl(x.p.venda)+"</td><td>"+x.p.min+"</td><td><span class=\\"badge "+(isLow(x.p)?"low":"")+"\\">"+(isLow(x.p)?"⚠️ Comprar":"OK")+"</span></td><td><button onclick=\\"ajustar("+x.i+",1)\\">+1</button> <button onclick=\\"ajustar("+x.i+",-1)\\">−1</button> <button class=\\"danger\\" onclick=\\"delProduto("+x.i+")\\">Excluir</button></td></tr>").join("");document.getElementById("mProd").innerHTML=state.produtos.map((p,i)=>"<option value=\\""+i+"\\">"+p.nome+" ("+p.qtd+")</option>").join("");document.getElementById("listaMov").innerHTML=state.movs.slice().reverse().map(m=>"<tr><td>"+m.data+"</td><td>"+m.produto+"</td><td>"+m.tipo+"</td><td>"+m.qtd+"</td><td>"+m.motivo+"</td></tr>").join("");document.getElementById("listaBaixo").innerHTML=baixos.map(p=>"<tr class=\\"low\\"><td><b>"+p.nome+"</b></td><td>"+p.qtd+"</td><td>"+p.min+"</td><td>"+brl(p.venda)+"</td></tr>").join("");}\nfunction addProduto(e){e.preventDefault();state.produtos.push({nome:pNome.value,cat:pCat.value,qtd:+pQtd.value,custo:+pCusto.value,venda:+pVenda.value,min:+pMin.value});save();render();e.target.reset();}\nfunction delProduto(i){state.produtos.splice(i,1);save();render();}\nfunction ajustar(i,d){var nq=state.produtos[i].qtd+d;if(nq<0)return;state.produtos[i].qtd=nq;state.movs.push({data:new Date().toISOString().slice(0,10),produto:state.produtos[i].nome,tipo:d>0?"entrada":"saida",qtd:Math.abs(d),motivo:"Ajuste"});save();render();}\nfunction addMov(e){e.preventDefault();var p=state.produtos[+mProd.value];var qtd=+mQtd.value;if(mTipo.value==="saida"&&qtd>p.qtd)return alert("Sem estoque suficiente.");p.qtd+=(mTipo.value==="entrada"?qtd:-qtd);state.movs.push({data:mData.value,produto:p.nome,tipo:mTipo.value,qtd:qtd,motivo:mMotivo.value});save();render();e.target.reset();mData.value=new Date().toISOString().slice(0,10);}\nmData.value=new Date().toISOString().slice(0,10);render();\n</script>\n</body>\n</html>';
+  downloadBlob('controle-de-estoque-pwa.html', pwaHtml, 'text/html;charset=utf-8');
 }
 
 function limparExemplos(){
   if(confirm('Limpar todos os dados? Os dados serão apagados deste navegador.')){
-    state={produtos:[],movs:[],clientes:[],agenda:[],caixa:[],precos:[],rotina:[false,false,false,false],plano30:{pl1:'',pl2:'',pl3:'',pl4:'',pl5:''}};
-    save();renderAllApp();
+    state={produtos:[],movs:[]};
+    save();render();
   }
 }
 
 function restaurarExemplos(){
   if(confirm('Restaurar os produtos e movimentações de exemplo?')){
     state=JSON.parse(JSON.stringify(SEED));
-    save();renderAllApp();
+    save();render();
   }
 }
 
-function renderAllApp(){
-  ['mData','cliUltima','agData','cxData'].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el&&!el.value)el.value=hojeData();
-  });
-  render();
-  renderClientesApp();
-  renderAgendaApp();
-  renderCaixaApp();
-  renderPrecosApp();
-  renderRotinaApp();
-}
-
-renderAllApp();
+document.getElementById('mData').value=hojeData();
+render();
 </script>
 <script>
 if ('serviceWorker' in navigator) {
