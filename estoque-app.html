@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controle de Estoque — Organize Seu Negócio em 7 Dias — Carlamitertech</title>
+
+<meta name="theme-color" content="#0a1930">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<style>
+:root{--navy:#0a1930;--teal:#14e0c8;--bg:#f4f7f9;--card:#fff;--text:#12233a;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:24px 20px;text-align:center}
+header .brand{font-size:12px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+header h1{margin:8px 0;font-size:26px}header h1 span{color:var(--teal)}
+header p{color:#cfe8e4;max-width:640px;margin:8px auto}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 1px 4px rgba(10,25,48,.08)}
+.price{font-size:22px;font-weight:bold}.price s{color:#94a3b8;font-size:16px}.price b{color:#0a1930}
+.btn{display:inline-block;background:var(--teal);color:#06231f;font-weight:bold;border:none;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer;text-decoration:none;margin:6px 6px 0 0}
+.btn.navy{background:var(--navy);color:#fff}.btn.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}
+nav.lesson-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+nav.lesson-nav a{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px;text-decoration:none;color:var(--text);font-weight:bold}
+nav.lesson-nav a small{display:block;color:var(--muted);font-weight:normal}
+.progress{height:18px;background:#e2e8f0;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:var(--teal);width:0%}
+video{width:100%;max-width:420px;display:block;margin:12px auto;border-radius:12px;background:#000}
+.lesson h2{color:var(--navy)}.lesson h3{margin-top:20px}
+.lesson h4{color:var(--navy);margin:22px 0 6px}
+.fala{background:#f0fdfa;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 10px 10px 0}
+.tela{background:#eef2ff;border-radius:10px;padding:10px 14px;font-size:14px}
+.done-box{background:#f0fdfa;border:2px solid var(--teal);border-radius:10px;padding:12px;margin-top:16px;font-size:17px}
+.done-box input{width:20px;height:20px;vertical-align:middle}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0;font-size:14px}
+input,select,textarea,button{font-size:15px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%}
+button{background:var(--teal);border:none;font-weight:bold;cursor:pointer;color:#06231f}
+button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;color:#fff}
+@media print{.no-print{display:none!important}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{width:auto;background:#fff;border:2px solid var(--navy)}
+.tabs button.active{background:var(--navy);color:#fff}
+section{display:none}section.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--navy);color:#fff;border-radius:10px;padding:14px}.stat b{font-size:22px;color:var(--teal);display:block}
+.low{background:#fef2f2;border:2px solid #e5484d}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:12px;font-weight:bold;background:#e0f2fe}
+.badge.low{background:#fee2e2;color:#991b1b}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}form .full{grid-column:1/-1}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">Carlamitertech • Prática do curso</div>
+<h1>Controle de <span>Estoque</span></h1>
+<p>Pratique a Aula 4 aqui: liste seus produtos, dê entrada e saída, e nunca mais venda o que você não tem.</p>
+</header>
+<div class="wrap">
+<div class="card no-print">
+<p><a class="btn navy" href="index.html">← Voltar ao curso</a> <a class="btn" href="apostila.html">Abrir a apostila →</a></p>
+<p style="font-size:13px;color:#64748b">Os dados ficam salvos neste aparelho (navegador). Exporte o CSV antes de trocar de aparelho.</p>
+</div>
+
+<div class="card"><h2>Dashboard</h2><div class="cards">
+<div class="stat">Produtos<b id="tProdutos">0</b></div>
+<div class="stat">Em estoque baixo<b id="tBaixo">0</b></div>
+<div class="stat">Valor em estoque (custo)<b id="tValorCusto">R$ 0,00</b></div>
+<div class="stat">Valor em estoque (venda)<b id="tValorVenda">R$ 0,00</b></div>
+</div><p id="dashResumo"></p></div>
+
+<div class="card">
+<input id="busca" placeholder="Buscar produto… ex.: shampoo, tinta" oninput="render()">
+<div class="tabs">
+<button class="active" onclick="showTab('produtos',this)">Produtos</button>
+<button onclick="showTab('mov',this)">Movimentações</button>
+<button onclick="showTab('baixo',this)">⚠️ Estoque baixo</button>
+</div>
+
+<section id="produtos" class="active">
+<h2>Adicionar produto</h2>
+<form onsubmit="addProduto(event)">
+<input id="pNome" placeholder="Nome do produto (ex.: Shampoo 500 ml)" required>
+<input id="pCat" placeholder="Categoria (ex.: Cabelo, Material, Venda)">
+<input id="pQtd" type="number" min="0" step="1" placeholder="Quantidade atual" required>
+<input id="pCusto" type="number" min="0" step="0.01" placeholder="Preço de custo (R$)" required>
+<input id="pVenda" type="number" min="0" step="0.01" placeholder="Preço de venda (R$)" required>
+<input id="pMin" type="number" min="0" step="1" placeholder="Quantidade mínima (alerta)" required>
+<button type="submit" class="full">Adicionar produto</button>
+</form>
+<table><thead><tr><th>Produto</th><th>Categoria</th><th>Qtd.</th><th>Custo</th><th>Venda</th><th>Mín.</th><th>Status</th><th></th></tr></thead><tbody id="listaProdutos"></tbody></table>
+</section>
+
+<section id="mov">
+<h2>Registrar movimentação (entrada ou saída)</h2>
+<form onsubmit="addMov(event)">
+<select id="mProd" required></select>
+<select id="mTipo"><option value="entrada">Entrada (comprou / recebeu)</option><option value="saida">Saída (vendeu / usou)</option></select>
+<input id="mQtd" type="number" min="1" step="1" placeholder="Quantidade" required>
+<input id="mData" type="date" required>
+<input id="mMotivo" placeholder="Motivo (ex.: venda, uso no atendimento, compra)" class="full" required>
+<button type="submit" class="full">Registrar movimentação</button>
+</form>
+<table><thead><tr><th>Data</th><th>Produto</th><th>Tipo</th><th>Qtd.</th><th>Motivo</th></tr></thead><tbody id="listaMov"></tbody></table>
+</section>
+
+<section id="baixo">
+<h2>⚠️ Estoque baixo — comprar de novo</h2>
+<p>Estes produtos estão na quantidade mínima ou abaixo dela. Compre antes de acabar — quem espera acabar, perde venda.</p>
+<table><thead><tr><th>Produto</th><th>Qtd.</th><th>Mín.</th><th>Falta</th><th>Preço de venda</th></tr></thead><tbody id="listaBaixo"></tbody></table>
+</section>
+
+<div class="actions no-print">
+<button onclick="exportCSV()">Exportar CSV</button>
+<button class="navy" onclick="window.print()">Imprimir</button>
+<button class="danger" onclick="limparExemplos()">Limpar dados de exemplo</button>
+<button class="navy" onclick="restaurarExemplos()">Restaurar exemplos</button>
+</div>
+</div>
+</div>
+<footer>Feito com Carlamitertech — @carlamitertech • Os dados ficam salvos no seu navegador (localStorage).</footer>
+<script>
+var KEY="cm_curso_estoque";
+var SEED={"produtos": [
+ {"nome": "Shampoo 500 ml", "cat": "Cabelo", "qtd": 8, "custo": 18.00, "venda": 34.90, "min": 5},
+ {"nome": "Tinta para cabelo", "cat": "Cabelo", "qtd": 2, "custo": 22.50, "venda": 45.00, "min": 4},
+ {"nome": "Lâmina / material de barbear", "cat": "Material", "qtd": 15, "custo": 6.00, "venda": 12.00, "min": 10}
+], "movs": [
+ {"data": "2026-12-05", "produto": "Shampoo 500 ml", "tipo": "saida", "qtd": 1, "motivo": "Uso no atendimento"},
+ {"data": "2026-12-06", "produto": "Tinta para cabelo", "tipo": "saida", "qtd": 1, "motivo": "Venda"},
+ {"data": "2026-12-07", "produto": "Shampoo 500 ml", "tipo": "entrada", "qtd": 5, "motivo": "Compra no fornecedor"}
+]};
+function load(){try{var d=JSON.parse(localStorage.getItem(KEY));if(d&&d.produtos)return d;}catch(e){}return JSON.parse(JSON.stringify(SEED));}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+var state=load();
+function brl(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function isLow(p){return p.qtd<=p.min;}
+function render(){
+  var q=(document.getElementById('busca').value||'').toLowerCase();
+  var baixos=state.produtos.filter(isLow);
+  var vc=state.produtos.reduce(function(a,p){return a+p.qtd*Number(p.custo||0);},0);
+  var vv=state.produtos.reduce(function(a,p){return a+p.qtd*Number(p.venda||0);},0);
+  document.getElementById('tProdutos').textContent=state.produtos.length;
+  document.getElementById('tBaixo').textContent=baixos.length;
+  document.getElementById('tValorCusto').textContent=brl(vc);
+  document.getElementById('tValorVenda').textContent=brl(vv);
+  document.getElementById('dashResumo').textContent='Você tem '+state.produtos.length+' produtos. '+(baixos.length?baixos.length+' em estoque baixo: '+baixos.map(function(p){return p.nome;}).join(', ')+'. Compre antes de acabar.':'Nenhum produto em estoque baixo. Parabéns!');
+  var list=state.produtos.map(function(p,i){return {p:p,i:i};}).filter(function(x){return !q||x.p.nome.toLowerCase().includes(q)||(x.p.cat||'').toLowerCase().includes(q);});
+  document.getElementById('listaProdutos').innerHTML=list.map(function(x){
+    var p=x.p,i=x.i;
+    return '<tr class="'+(isLow(p)?'low':'')+'"><td><b>'+esc(p.nome)+'</b></td><td>'+esc(p.cat)+'</td><td>'+p.qtd+'</td><td>'+brl(Number(p.custo||0))+'</td><td>'+brl(Number(p.venda||0))+'</td><td>'+p.min+'</td><td><span class="badge'+(isLow(p)?' low':'')+'">'+(isLow(p)?'⚠️ Comprar':'OK')+'</span></td><td><button onclick="ajustar('+i+',1)">+1</button> <button onclick="ajustar('+i+',-1)">−1</button> <button class="danger" onclick="delProduto('+i+')">Excluir</button></td></tr>';
+  }).join('')||'<tr><td colspan="8">Nenhum produto encontrado. Adicione o primeiro acima.</td></tr>';
+  document.getElementById('mProd').innerHTML=state.produtos.map(function(p,i){return '<option value="'+i+'">'+esc(p.nome)+' (estoque: '+p.qtd+')</option>';}).join('');
+  document.getElementById('listaMov').innerHTML=state.movs.slice().reverse().map(function(m){return '<tr><td>'+esc(m.data)+'</td><td>'+esc(m.produto)+'</td><td>'+esc(m.tipo)+'</td><td>'+m.qtd+'</td><td>'+esc(m.motivo)+'</td></tr>';}).join('')||'<tr><td colspan="5">Nenhuma movimentação registrada.</td></tr>';
+  document.getElementById('listaBaixo').innerHTML=baixos.map(function(p){return '<tr class="low"><td><b>'+esc(p.nome)+'</b></td><td>'+p.qtd+'</td><td>'+p.min+'</td><td>'+Math.max(0,p.min-p.qtd+1)+'</td><td>'+brl(Number(p.venda||0))+'</td></tr>';}).join('')||'<tr><td colspan="5">Nenhum produto em estoque baixo.</td></tr>';
+}
+function showTab(id,btn){document.querySelectorAll('section').forEach(function(s){s.classList.remove('active');});document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('active');});if(btn)btn.classList.add('active');}
+function addProduto(e){e.preventDefault();state.produtos.push({nome:document.getElementById('pNome').value,cat:document.getElementById('pCat').value,qtd:Number(document.getElementById('pQtd').value),custo:Number(document.getElementById('pCusto').value),venda:Number(document.getElementById('pVenda').value),min:Number(document.getElementById('pMin').value)});save();render();e.target.reset();}
+function delProduto(i){if(confirm('Excluir este produto?')){state.produtos.splice(i,1);save();render();}}
+function ajustar(i,d){var p=state.produtos[i];var nq=p.qtd+d;if(nq<0){alert('A quantidade não pode ficar negativa.');return;}p.qtd=nq;state.movs.push({data:new Date().toISOString().slice(0,10),produto:p.nome,tipo:d>0?'entrada':'saida',qtd:Math.abs(d),motivo:'Ajuste rápido (+1 / −1)'});save();render();}
+function addMov(e){e.preventDefault();var i=Number(document.getElementById('mProd').value);var tipo=document.getElementById('mTipo').value;var qtd=Number(document.getElementById('mQtd').value);var p=state.produtos[i];if(!p)return;if(tipo==='saida'&&qtd>p.qtd){alert('Você só tem '+p.qtd+' em estoque. Não dá para dar saída de '+qtd+'.');return;}p.qtd+= (tipo==='entrada'?qtd:-qtd);state.movs.push({data:document.getElementById('mData').value,produto:p.nome,tipo:tipo,qtd:qtd,motivo:document.getElementById('mMotivo').value});save();render();e.target.reset();}
+function exportCSV(){var rows=[['Produto','Categoria','Quantidade','Custo (R$)','Venda (R$)','Mínimo']];state.produtos.forEach(function(p){rows.push([p.nome,p.cat,p.qtd,p.custo,p.venda,p.min]);});rows.push([]);rows.push(['Movimentações']);rows.push(['Data','Produto','Tipo','Quantidade','Motivo']);state.movs.forEach(function(m){rows.push([m.data,m.produto,m.tipo,m.qtd,m.motivo]);});var csv=rows.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(';');}).join('\n');var blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='controle-estoque-exportacao.csv';a.click();}
+function limparExemplos(){if(confirm('Limpar todos os dados? Os dados serão apagados deste navegador.')){state={produtos:[],movs:[]};save();render();}}
+function restaurarExemplos(){if(confirm('Restaurar os produtos e movimentações de exemplo?')){state=JSON.parse(JSON.stringify(SEED));save();render();}}
+render();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+
+</body>
+</html>
