@@ -20,7 +20,6 @@ header h1{margin:8px 0;font-size:26px}header h1 span{color:var(--teal)}
 header p{color:#cfe8e4;max-width:640px;margin:8px auto}
 .wrap{max-width:920px;margin:0 auto;padding:16px}
 .card{background:var(--card);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 1px 4px rgba(10,25,48,.08)}
-.price{font-size:22px;font-weight:bold}.price s{color:#94a3b8;font-size:16px}.price b{color:#0a1930}
 .btn{display:inline-block;background:var(--teal);color:#06231f;font-weight:bold;border:none;border-radius:10px;padding:13px 22px;font-size:16px;cursor:pointer;text-decoration:none;margin:6px 6px 0 0;width:auto}
 .btn.navy{background:var(--navy);color:#fff}.btn.ghost{background:#fff;border:2px solid var(--navy);color:var(--navy)}
 nav.lesson-nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
@@ -38,7 +37,9 @@ nav.lesson-nav a small{display:block;color:var(--muted);font-weight:normal}
 .tela{background:#eef2ff;border-radius:10px;padding:10px 14px;font-size:14px}
 .done-box{background:#f0fdfa;border:2px solid var(--teal);border-radius:10px;padding:12px;margin-top:16px;font-size:17px}
 .done-box input{width:20px;height:20px;vertical-align:middle}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+footer{background:var(--navy);color:#cfe8e4;font-size:13px;padding:18px 20px;margin-top:28px}
+.footer-bar{max-width:920px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.footer-bar a{color:var(--teal);font-weight:bold;text-decoration:none}
 table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:8px;border-bottom:1px solid #e2e8f0;font-size:14px}
 input,select,textarea,button{font-size:15px;padding:10px;border-radius:8px;border:1px solid #cbd5e1;width:100%;font-family:inherit}
 button{background:var(--teal);border:none;font-weight:bold;cursor:pointer;color:#06231f}
@@ -93,8 +94,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 </header>
 <div class="wrap">
 <div class="card">
-<p class="price">De <s>R$ 47,00</s> por <b>R$ 27,00</b> no lançamento</p>
-<p>✅ 7 aulas em vídeo, 1 por dia &nbsp; ✅ Roteiro completo de cada aula &nbsp; ✅ Checklist e tarefa do dia &nbsp; ✅ Apostila brinde &nbsp; ✅ App de controle de estoque &nbsp; ✅ 7 dias de garantia</p>
+<p>✅ 7 aulas em vídeo, 1 por dia &nbsp; ✅ Roteiro completo de cada aula &nbsp; ✅ Checklist e tarefa do dia &nbsp; ✅ Apostila brinde &nbsp; ✅ App de controle de estoque</p>
 <p class="no-print">
   <button id="installBtn" class="btn" style="display:none">📲 Instalar o app do curso</button>
   <button type="button" class="btn navy" onclick="abrirAppEstoque()">📦 Acessar App Controle de Estoque</button>
@@ -491,11 +491,11 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
   </div>
 </div>
 
-<!-- TERMO DE PRIVACIDADE E AUTENTICIDADE NO FINAL DO CURSO ESCRITO -->
+<!-- TERMO DE PRIVACIDADE E AUTENTICIDADE NO FINAL DA PÁGINA -->
 <div class="card" id="termo-curso">
-  <h2>🔒 Termo de Privacidade e Autenticidade do Curso</h2>
-  <p>Curso criado por <strong>@Carlamitertech</strong>. Clique no botão abaixo para ler ou ocultar o termo completo:</p>
-  <p class="no-print"><button type="button" class="navy" onclick="alternarTermoCurso()">📄 Abrir Termo de Privacidade e Autenticidade</button></p>
+  <h2>🔒 Privacidade e Autenticidade</h2>
+  <p>Curso e materiais criados por <strong>@Carlamitertech</strong>. Clique no botão abaixo para ler ou ocultar o termo completo:</p>
+  <p class="no-print"><button type="button" class="navy" onclick="alternarTermoCurso()">📄 Abrir Privacidade e Autenticidade</button></p>
   <div id="termoCursoBox" class="legal-box">
     <h3>1. Autenticidade e Autoria</h3>
     <p>Este curso, seu conteúdo escrito, roteiros, apostila e materiais complementares foram criados por <strong>@Carlamitertech</strong>.</p>
@@ -506,7 +506,12 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
   </div>
 </div>
 </div>
-<footer>Feito com @Carlamitertech — Tecnologia, Sistemas e Inovação • Organize Seu Negócio em 7 Dias • Não é permitida cópia</footer>
+<footer>
+  <div class="footer-bar">
+    <span>Feito com @Carlamitertech — Tecnologia, Sistemas e Inovação • Organize Seu Negócio em 7 Dias • Não é permitida cópia</span>
+    <a href="#termo-curso" onclick="abrirTermoCurso()">🔒 Privacidade e Autenticidade</a>
+  </div>
+</footer>
 
 <script>
 function extrairIdYouTube(valor) {
@@ -585,6 +590,7 @@ window.addEventListener('afterprint', function(){
   document.body.classList.remove('print-estoque');
 });
 
+function abrirTermoCurso(){document.getElementById('termoCursoBox').classList.add('open');}
 function alternarTermoCurso(){document.getElementById('termoCursoBox').classList.toggle('open');}
 function alternarTermoApp(){document.getElementById('termoAppBox').classList.toggle('open');}
 
