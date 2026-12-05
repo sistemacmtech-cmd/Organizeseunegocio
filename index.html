@@ -28,9 +28,10 @@ nav.lesson-nav a{background:#fff;border:2px solid var(--navy);border-radius:12px
 nav.lesson-nav a small{display:block;color:var(--muted);font-weight:normal}
 .progress{height:18px;background:#e2e8f0;border-radius:20px;overflow:hidden}
 .progress>div{height:100%;background:var(--teal);width:0%;transition:width .25s ease}
-.video-frame{width:100%;max-width:420px;aspect-ratio:9/16;margin:12px auto;border-radius:12px;overflow:hidden;background:#000}
+.video-frame{width:100%;max-width:420px;aspect-ratio:9/16;margin:12px auto;border-radius:12px;overflow:hidden;background:#0a1930;position:relative;display:flex;align-items:center;justify-content:center;color:#cfe8e4;text-align:center;padding:16px}
 .video-frame.landscape{max-width:640px;aspect-ratio:16/9}
-.video-frame iframe,.video-frame video{width:100%;height:100%;border:0;display:block}
+.video-frame iframe{width:100%;height:100%;border:0;display:block}
+.video-placeholder{font-size:14px;line-height:1.5}
 .lesson h2{color:var(--navy)}.lesson h3{margin-top:20px}
 .lesson h4{color:var(--navy);margin:22px 0 6px}
 .fala{background:#f0fdfa;border-left:4px solid var(--teal);padding:12px 14px;border-radius:0 10px 10px 0}
@@ -127,10 +128,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <article class="card lesson" id="aula1">
 <h2>Aula 1 — Seus clientes em um só lugar</h2>
 <p><strong>Chega de cliente perdido no papel</strong> • Duração da aula completa: 10 minutos</p>
-<div class="video-frame">
-  <iframe src="https://www.youtube.com/embed/SEU_ID_AULA_1" title="Aula 1 — Seus clientes em um só lugar" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<p style="font-size:13px;color:#64748b;text-align:center">Substitua <code>SEU_ID_AULA_1</code> pelo ID do vídeo no YouTube (ou use URL direta de CDN). O roteiro completo da aula está logo abaixo.</p>
+<div class="video-frame" data-youtube="https://youtube.com/shorts/07iU8WsKbVw?is=L7gz1SJOiyh0FTOi" data-title="Aula 1 — Seus clientes em um só lugar"></div>
 <p><strong>Título:</strong> Chega de cliente perdido no papel</p>
 <h4>Abertura (0:00–0:30)</h4>
 <p class="fala">Oi, eu sou a Carla, da Carlamitertech. Bem-vinda ao primeiro dia do curso Organize Seu Negócio em 7 Dias. Hoje a gente vai resolver uma coisa simples, mas que muda tudo: colocar os seus clientes em um só lugar. Em dez minutos, você sai daqui com a sua lista pronta para começar.</p>
@@ -154,10 +152,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <article class="card lesson" id="aula2">
 <h2>Aula 2 — Sua agenda sem conflito</h2>
 <p><strong>Nunca mais marque 2 clientes no mesmo horário</strong> • Duração da aula completa: 10 minutos</p>
-<div class="video-frame">
-  <iframe src="https://www.youtube.com/embed/SEU_ID_AULA_2" title="Aula 2 — Sua agenda sem conflito" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<p style="font-size:13px;color:#64748b;text-align:center">Substitua <code>SEU_ID_AULA_2</code> pelo ID do vídeo no YouTube. O roteiro completo da aula está logo abaixo.</p>
+<div class="video-frame" data-youtube="https://youtube.com/shorts/iL1dFdxQCVw?is=7VKdD5R8c9Gqu1vB" data-title="Aula 2 — Sua agenda sem conflito"></div>
 <p><strong>Título:</strong> Nunca mais marque 2 clientes no mesmo horário</p>
 <h4>Abertura (0:00–0:30)</h4>
 <p class="fala">Oi, bem-vinda ao dia 2. Ontem você organizou os clientes. Hoje a gente organiza a agenda. No fim desta aula, a sua semana vai estar escrita, sem conflito, e com os próximos atendimentos confirmados.</p>
@@ -181,10 +176,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <article class="card lesson" id="aula3">
 <h2>Aula 3 — Seu dinheiro separado e visível</h2>
 <p><strong>Você lucrou ou só trabalhou muito esse mês?</strong> • Duração da aula completa: 12 minutos</p>
-<div class="video-frame">
-  <iframe src="https://www.youtube.com/embed/SEU_ID_AULA_3" title="Aula 3 — Seu dinheiro separado e visível" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<p style="font-size:13px;color:#64748b;text-align:center">Substitua <code>SEU_ID_AULA_3</code> pelo ID do vídeo no YouTube. O roteiro completo da aula está logo abaixo.</p>
+<div class="video-frame" data-youtube="https://youtube.com/shorts/hOItMGjuIGI?is=xunBWPJdWy9pzNR8" data-title="Aula 3 — Seu dinheiro separado e visível"></div>
 <p><strong>Título:</strong> Você lucrou ou só trabalhou muito esse mês?</p>
 <h4>Abertura (0:00–0:30)</h4>
 <p class="fala">Oi, bem-vinda ao dia 3. Hoje é o dia que mais muda a cabeça de quem faz este curso. A gente vai separar o dinheiro da empresa do dinheiro de casa, e descobrir o seu saldo de verdade.</p>
@@ -208,10 +200,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <article class="card lesson" id="aula4">
 <h2>Aula 4 — Seu estoque sem surpresa</h2>
 <p><strong>Não venda o que você não tem</strong> • Duração da aula completa: 10 minutos</p>
-<div class="video-frame">
-  <iframe src="https://www.youtube.com/embed/SEU_ID_AULA_4" title="Aula 4 — Seu estoque sem surpresa" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<p style="font-size:13px;color:#64748b;text-align:center">Substitua <code>SEU_ID_AULA_4</code> pelo ID do vídeo no YouTube. O roteiro completo da aula está logo abaixo.</p>
+<div class="video-frame" data-youtube="https://youtube.com/shorts/jVxlGMiOUwE?is=t9zES8CBnUvaZzJd" data-title="Aula 4 — Seu estoque sem surpresa"></div>
 <p><strong>Título:</strong> Não venda o que você não tem</p>
 <h4>Abertura (0:00–0:30)</h4>
 <p class="fala">Oi, bem-vinda ao dia 4. Hoje a gente organiza o estoque — ou, se você trabalha com serviço, os materiais que você usa para atender. No fim desta aula, você vai saber o que tem, quanto tem, e o que precisa comprar.</p>
@@ -235,10 +224,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <article class="card lesson" id="aula5">
 <h2>Aula 5 — Seu preço certo</h2>
 <p><strong>Pare de cobrar no achismo</strong> • Duração da aula completa: 12 minutos</p>
-<div class="video-frame">
-  <iframe src="https://www.youtube.com/embed/SEU_ID_AULA_5" title="Aula 5 — Seu preço certo" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<p style="font-size:13px;color:#64748b;text-align:center">Substitua <code>SEU_ID_AULA_5</code> pelo ID do vídeo no YouTube. O roteiro completo da aula está logo abaixo.</p>
+<div class="video-frame" data-youtube="https://youtube.com/shorts/PDoeF4XrBTo?is=skZPjbfrPDLsLuLM" data-title="Aula 5 — Seu preço certo"></div>
 <p><strong>Título:</strong> Pare de cobrar no achismo</p>
 <h4>Abertura (0:00–0:30)</h4>
 <p class="fala">Oi, bem-vinda ao dia 5. Hoje a gente acerta o preço. No fim desta aula, você vai saber quanto custa cada serviço ou produto que você vende — e vai parar de cobrar no achismo.</p>
@@ -262,10 +248,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <article class="card lesson" id="aula6">
 <h2>Aula 6 — Sua rotina da semana</h2>
 <p><strong>Uma rotina que cabe na sua semana de verdade</strong> • Duração da aula completa: 10 minutos</p>
-<div class="video-frame">
-  <iframe src="https://www.youtube.com/embed/SEU_ID_AULA_6" title="Aula 6 — Sua rotina da semana" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<p style="font-size:13px;color:#64748b;text-align:center">Substitua <code>SEU_ID_AULA_6</code> pelo ID do vídeo no YouTube. O roteiro completo da aula está logo abaixo.</p>
+<div class="video-frame" data-youtube="https://youtube.com/shorts/mvK49Memotc?is=Ot-ElMIMWm7PXbbP" data-title="Aula 6 — Sua rotina da semana"></div>
 <p><strong>Título:</strong> Uma rotina que cabe na sua semana de verdade</p>
 <h4>Abertura (0:00–0:30)</h4>
 <p class="fala">Oi, bem-vinda ao dia 6. Você já organizou clientes, agenda, dinheiro, estoque e preço. Hoje a gente organiza a rotina — para tudo isso continuar funcionando depois que o curso acabar.</p>
@@ -289,10 +272,7 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 <article class="card lesson" id="aula7">
 <h2>Aula 7 — Revisão e plano dos próximos 30 dias</h2>
 <p><strong>Agora mantém — seu plano dos próximos 30 dias</strong> • Duração da aula completa: 10 minutos</p>
-<div class="video-frame">
-  <iframe src="https://www.youtube.com/embed/SEU_ID_AULA_7" title="Aula 7 — Revisão e plano dos próximos 30 dias" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-</div>
-<p style="font-size:13px;color:#64748b;text-align:center">Substitua <code>SEU_ID_AULA_7</code> pelo ID do vídeo no YouTube. O roteiro completo da aula está logo abaixo.</p>
+<div class="video-frame" data-youtube="https://youtube.com/shorts/UvvF2-syPJQ?is=Uz7AvG22BfAF5OAD" data-title="Aula 7 — Revisão e plano dos próximos 30 dias"></div>
 <p><strong>Título:</strong> Agora mantém — seu plano dos próximos 30 dias</p>
 <h4>Abertura (0:00–0:30)</h4>
 <p class="fala">Oi, bem-vinda ao dia 7, o último dia do curso. Hoje a gente revisa tudo o que você fez em seis dias, e monta o seu plano dos próximos 30 dias. Em dez minutos, você sai daqui sabendo exatamente o que manter.</p>
@@ -622,6 +602,34 @@ button.navy{background:var(--navy);color:#fff}button.danger{background:#e5484d;c
 </div>
 </div>
 <footer>Feito com @Carlamitertech — Tecnologia, Sistemas e Inovação • Organize Seu Negócio em 7 Dias</footer>
+
+<script>
+function extrairIdYouTube(valor) {
+  if (!valor) return '';
+  var s = String(valor).trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+  var m = s.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/|\/live\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+document.querySelectorAll('.video-frame').forEach(function (box) {
+  var bruto = box.getAttribute('data-youtube') || '';
+  var id = extrairIdYouTube(bruto);
+  var titulo = box.getAttribute('data-title') || 'Vídeo da aula';
+  if (!id) {
+    box.innerHTML = '<div class="video-placeholder"><strong>Espaço do vídeo do YouTube</strong><br>Cole o link do YouTube em <code>data-youtube=""</code></div>';
+    return;
+  }
+  var iframe = document.createElement('iframe');
+  iframe.src = 'https://www.youtube.com/embed/' + id;
+  iframe.title = titulo;
+  iframe.loading = 'lazy';
+  iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  iframe.allowFullscreen = true;
+  box.innerHTML = '';
+  box.appendChild(iframe);
+});
+</script>
 
 <script>
 var PROG_KEY='cm_curso_progresso';
